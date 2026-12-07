@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이런 일이 있었어요</title>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE 다정하고 느긋하게, 서두르지 않는 말투 / IDEA "이런 일이 있었어요" — 선생님께 건네는 일기장 한 쪽
+   PICTURE 펼친 공책과 말풍선, 해가 비치는 작은 그림 / COLOUR 따뜻한 복숭아·아이보리 바탕, 갈색 잉크, 살구 버튼, 연두 포인트
+   TYPE Gowun Dodum(제목·공책) + Noto Sans KR / LAYOUT 한 열, 한 화면에 한 가지 일 */
+:root{--bg:#fdf3e7;--bg2:#fbe8d6;--paper:#fffcf6;--ink:#4b3427;--soft:#9b8374;--line:#f1dfcb;--acc:#ef8a5b;--acc-d:#d8693b;--leaf:#6f9a6b;--card:#fff1df}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% -10%,#fffaf2 0,var(--bg) 55%,var(--bg2) 100%);color:var(--ink);font:18px/1.65 "Noto Sans KR",system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:clamp(16px,3vw,34px)}
+h1{font:700 clamp(28px,4.4vw,38px)/1.25 "Gowun Dodum","Noto Sans KR",sans-serif;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.eyebrow{font:700 16px "Gowun Dodum","Noto Sans KR";color:var(--acc-d);margin:0 0 2px}
+.sub{color:var(--soft);margin:0 0 20px}
+.screen{display:none}.screen.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen.on{animation:none}}
+.hero{display:flex;align-items:center;gap:18px;margin-bottom:18px}
+.hero svg{flex:none;width:clamp(96px,18vw,150px);height:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:12px}
+.grid button{min-height:78px;font:700 27px "Gowun Dodum","Noto Sans KR";border-radius:24px;background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.grid button:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.choice button{min-height:150px;border-radius:28px;border:2px solid var(--line);background:var(--paper);color:var(--ink);text-align:left;padding:22px 24px;font:700 25px "Gowun Dodum","Noto Sans KR";box-shadow:0 6px 0 var(--line);display:flex;flex-direction:column;justify-content:flex-end}
+.choice button .ic{font-size:0;margin-bottom:auto}
+.choice small{display:block;font:400 16px "Noto Sans KR";color:var(--soft);margin-top:6px}
+.choice button:active{transform:translateY(3px);box-shadow:0 3px 0 var(--line)}
+button{cursor:pointer;font-family:inherit}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
+.cards{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.card{background:var(--card);border:2px dashed #f0c9a2;border-radius:999px;padding:5px 14px;font:700 17px "Gowun Dodum","Noto Sans KR";color:#8a4d2c}
+.paper{position:relative;background:var(--paper);border-radius:26px;box-shadow:0 2px 0 var(--line),0 18px 36px -24px rgba(120,70,30,.45);padding:18px 24px 18px 46px;min-height:260px;
+ background-image:linear-gradient(90deg,transparent 30px,#f6c9b0 30px 32px,transparent 32px),repeating-linear-gradient(transparent 0 43px,var(--line) 43px 45px);background-position:0 0,0 16px;
+ font:25px/45px "Gowun Dodum","Noto Sans KR",sans-serif;user-select:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.paper .part{color:var(--soft)}.paper .empty{color:var(--soft);font-size:21px}
+textarea.paper{width:100%;border:0;resize:vertical;user-select:text;color:var(--ink)}
+.note{font-size:15px;color:var(--soft);margin:10px 4px 18px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.big{font:700 19px "Noto Sans KR";border:0;border-radius:999px;min-height:60px;padding:0 28px}
+.mic{background:var(--acc);color:#fff;display:inline-flex;align-items:center;gap:10px;box-shadow:0 5px 0 var(--acc-d)}
+.mic.on{background:var(--acc-d);box-shadow:0 5px 0 #b9532a}
+.mic .dot{width:14px;height:14px;border-radius:50%;background:#fff}
+.mic.on .dot{animation:p 1.4s infinite}@keyframes p{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.mic.on .dot{animation:none}}
+.line{background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+.go{background:var(--leaf);color:#fff;box-shadow:0 5px 0 #557d52}
+.big:disabled{opacity:.4;cursor:default;box-shadow:none}
+.link{background:none;border:0;color:#8a5a3c;text-decoration:underline;text-underline-offset:3px;font-size:16px;min-height:44px;padding:0 4px}
+.status{color:var(--soft);font-size:16px}
+.check{display:grid;gap:12px;margin:12px 0 20px}
+.q{background:var(--paper);border-radius:22px;padding:16px 18px;border:2px solid var(--line)}
+.q p{margin:0 0 10px;font:700 21px "Gowun Dodum","Noto Sans KR"}
+.q .row button{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--line);background:#fff;font:700 17px "Noto Sans KR";color:var(--ink)}
+.q .row button.sel{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.thanks{text-align:center;padding:50px 10px}
+.thanks svg{width:130px;height:auto;margin-bottom:10px}
+.thanks .big-emo{font:700 40px "Gowun Dodum"}
+.warn{background:#fff6dc;color:#6b4a12;border:1px solid #f3dba0;border-radius:16px;padding:12px 16px;margin-bottom:16px;display:none;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
+.who{font-size:15px;color:var(--soft);margin:0 0 14px}
+</style>
+</head>
+<body>
+<main>
+  <div class="warn" id="warn">이 기기에서는 음성 인식을 쓸 수 없어요. 크롬(Chrome)으로 열어 주세요.</div>
+
+  <!-- 1. 번호 고르기 -->
+  <section class="screen on" id="s-no">
+    <div class="hero"><svg viewBox="0 0 160 130" aria-hidden="true"><circle cx="128" cy="26" r="16" fill="#f8c77a"/><g stroke="#f8c77a" stroke-width="4" stroke-linecap="round"><path d="M128 2v6M150 26h-6M144 10l-4 4M112 10l4 4"/></g>
+<path d="M14 58c0-8 6-12 14-12h40c6 0 10 4 12 8 2-4 6-8 12-8h40c8 0 14 4 14 12v54c0 4-3 6-7 6H86c-3 0-6 2-6 4-0-2-3-4-6-4H21c-4 0-7-2-7-6z" fill="#fffcf6" stroke="#e6c8aa" stroke-width="3"/>
+<path d="M80 54v66" stroke="#e6c8aa" stroke-width="3"/><g stroke="#f1dfcb" stroke-width="3" stroke-linecap="round"><path d="M28 70h38M28 84h38M28 98h30M94 70h38M94 84h30"/></g>
+<path d="M96 92c0-8 7-13 18-13s18 5 18 13-7 13-18 13l-8 6 1-7c-7-2-11-6-11-12z" fill="#ef8a5b"/><circle cx="106" cy="92" r="2.5" fill="#fff"/><circle cx="114" cy="92" r="2.5" fill="#fff"/><circle cx="122" cy="92" r="2.5" fill="#fff"/></svg><div><h1>이런 일이 있었어요</h1><p class="sub" style="margin:0">오늘은 어떤 일이 있었나요? 먼저 내 번호를 눌러 주세요.</p></div></div>
+    <div class="grid" id="nos"></div>
+  </section>
+
+  <!-- 2. 활동 고르기 -->
+  <section class="screen" id="s-mode">
+    <div class="top"><h1>어떤 일을 들려줄까요?</h1><button class="link" data-go="s-no">번호 다시 고르기</button></div>
+    <p class="who" id="who1"></p>
+    <div class="choice">
+      <button data-mode="경험 이야기">이런 일이 있었어요<small>재미있었던 일, 기억에 남는 일을 들려줘요</small></button>
+      <button data-mode="속상한 일">속상한 일이 있었어요<small>마음이 상했던 일을 천천히 들려줘요</small></button>
+    </div>
+  </section>
+
+  <!-- 3. 마음 확인 (속상한 일) -->
+  <section class="screen" id="s-calm">
+    <h1>속상한 일이 있었구나.</h1>
+    <p class="sub">이야기해 주러 와서 고마워요. 숨을 한 번 크게 쉬어 볼까요? 마음이 조금 편해졌는지 알려 주세요.</p>
+    <div class="choice">
+      <button id="calmYes">이제 말할 수 있어요<small>천천히 이야기해도 괜찮아요</small></button>
+      <button id="calmNo">아직 많이 속상해요<small>조금 쉬었다 와도 되고, 선생님께 바로 말해도 돼요</small></button>
+    </div>
+  </section>
+
+  <!-- 4. 말하기 -->
+  <section class="screen" id="s-talk">
+    <p class="eyebrow">이런 일이 있었어요</p><div class="top"><h1 id="prompt"></h1></div>
+    <p class="who" id="who2"></p>
+    <div class="cards" id="cards" hidden></div>
+    <div class="paper" id="paper" aria-live="polite"></div>
+    <textarea class="paper" id="typed" rows="6" hidden placeholder="여기에 써 주세요."></textarea>
+    <p class="note" id="talkNote">천천히 말해도 괜찮아요. 컴퓨터가 잘못 알아들어 글자가 틀려도 괜찮아요. 처음부터 다시 하고 싶으면 "다시 말하기"를 눌러요.</p>
+    <div class="row">
+      <button class="big mic" id="mic"><span class="dot"></span><span id="micLabel">말하기 시작</span></button>
+      <button class="big line" id="retry" disabled>다시 말하기</button>
+      <button class="big go" id="done" disabled>다 말했어요</button>
+      <span class="status" id="status"></span>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button class="link" id="toType" hidden>말로 하기 어려우면 글로 쓸래요</button>
+      <button class="link" id="cancel">그만하기</button>
+    </div>
+  </section>
+
+  <!-- 5. 자기점검 (중재 단계) -->
+  <section class="screen" id="s-check">
+    <h1>내 이야기를 한번 살펴봐요</h1>
+    <p class="sub">정답은 없어요. 하나씩 생각해 보고 눌러 주세요.</p>
+    <div class="check" id="checks"></div>
+    <div class="row">
+      <button class="big line" id="backTalk">다시 말할래요</button>
+      <button class="big go" id="saveBtn" disabled>다 됐어요</button>
+    </div>
+  </section>
+
+  <!-- 6. 고마워요 -->
+  <section class="screen" id="s-thanks">
+    <div class="thanks"><svg viewBox="0 0 120 100" aria-hidden="true"><path d="M60 92C30 72 10 56 10 34 10 20 21 10 34 10c11 0 20 6 26 15 6-9 15-15 26-15 13 0 24 10 24 24 0 22-20 38-50 58z" fill="#f6b38f"/><path d="M38 40q22 -16 44 0" fill="none" stroke="#fffcf6" stroke-width="5" stroke-linecap="round" opacity=".6"/></svg><div class="big-emo">들려줘서 고마워요</div><p class="sub" id="thanksMsg">잘 들었어요.</p></div>
+  </section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+/* 서버 연결: Apps Script 안이면 google.script.run, 아니면 미리보기용 가짜 저장소 */
+/* ▼ Apps Script 웹 앱 주소를 따옴표 안에 붙여 넣으세요 (…/exec 로 끝나는 주소) */
+const API_URL = 'https://script.google.com/macros/s/AKfycbzokIwsTKBg8NAZ3GELi_KUjRXlW6_FZkWjRH877dcVdwYI6ff8pfDoJI-4xlIq3XapaA/exec';
+/* ▲ */
+const GS = typeof google !== 'undefined' && google.script && google.script.run;
+const ACTIONS = { getStudentConfig: () => ({ action: 'config' }), saveTake: (meta, audio) => ({ action: 'save', meta, audio }) };
+const call = (fn, ...args) => new Promise((res, rej) => {
+  if (API_URL) {
+    return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(ACTIONS[fn](...args)) })
+      .then(r => r.json()).then(d => d && d.error ? rej(new Error(d.error)) : res(d)).catch(rej);
+  }
+  if (GS) return google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args);
+  res(mock[fn](...args));
+});
+const mock = {
+  getStudentConfig() {
+    const phase = new URLSearchParams(location.search).get('phase') || (location.hash === '#basic' ? '기초' : '중재');
+    return { phase, support: phase === '중재', students: Array.from({length: 20}, (_, i) => ({ no: i + 1, code: 'S' + String(i + 1).padStart(2, '0') })) };
+  },
+  saveTake(meta) { try { const a = JSON.parse(localStorage.getItem('mockTakes') || '[]'); a.push(meta); localStorage.setItem('mockTakes', JSON.stringify(a)); } catch (_) {} return { saved: true }; }
+};
+
+const CARDS = {
+  '경험 이야기': ['언제', '어디서', '누가', '무슨 일이 (순서대로)', '내 느낌', '어떻게 끝났어'],
+  '속상한 일': ['언제', '어디서', '누가', '무슨 일이 (순서대로)', '내 느낌', '바라는 것']
+};
+const PROMPTS = {
+  '경험 이야기': '어떤 일이 있었는지 들려줄래?',
+  '속상한 일': '어떤 일이 있었는지 천천히 들려줄래? 끝까지 들을게.'
+};
+const CHECKS = ['한 가지 일만 이야기했나요?', '언제, 어디서, 누가를 말했나요?', '일어난 순서대로 말했나요?', '처음 듣는 친구도 알 수 있게 말했나요?'];
+
+let cfg = null, me = null, mode = null, take = null;
+let rec = null, listening = false, finals = [], partial = '', mediaRec = null, chunks = [], stream = null, typing = false;
+let checkAns = {};
+
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+
+call('getStudentConfig').then(c => {
+  cfg = c;
+  $('nos').innerHTML = c.students.map(s => `<button data-no="${s.no}">${s.no}</button>`).join('');
+  $('nos').querySelectorAll('button').forEach(b => b.onclick = () => {
+    me = c.students.find(s => s.no === Number(b.dataset.no));
+    $('who1').textContent = me.no + '번 친구, 반가워요. 와 줘서 고마워요.';
+    show('s-mode');
+  });
+}).catch(e => { $('nos').style.display = 'block'; $('nos').textContent = '불러오지 못했어요: ' + e.message; });
+if (!GS && !API_URL) { $('warn').textContent = '미리보기 화면이에요. 여기서는 마이크가 막혀 있으니 "글로 쓸래요"를 눌러 시험해 보세요. 기록은 저장되지 않아요.'; $('warn').style.display = 'block'; }
+else if (!SR) $('warn').style.display = 'block';
+
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
+  mode = b.dataset.mode;
+  if (mode === '속상한 일') show('s-calm'); else startTalk();
+});
+$('calmYes').onclick = () => startTalk();
+$('calmNo').onclick = () => { $('thanksMsg').textContent = '괜찮아요. 조금 쉬었다가 다시 와도 되고, 선생님께 바로 말해도 돼요. 언제든 여기 있을게요.'; show('s-thanks'); setTimeout(reset, 6000); };
+
+function startTalk() {
+  take = { id: me.code + '_' + new Date().toISOString().replace(/[:.]/g, '-'), student: me.code, mode, phase: cfg.phase, support: cfg.support,
+           prompt: PROMPTS[mode], startedAt: new Date().toISOString(), t0: performance.now(), attempts: [], events: [],
+           device: navigator.userAgent.slice(0, 120), inputMode: '음성' };
+  finals = []; partial = ''; typing = false; checkAns = {};
+  $('prompt').textContent = PROMPTS[mode];
+  $('who2').textContent = me.no + '번 · ' + (mode === '속상한 일' ? '속상한 일이 있었어요' : '이런 일이 있었어요');
+  $('cards').hidden = !cfg.support;
+  $('cards').innerHTML = CARDS[mode].map(t => `<span class="card">${esc(t)}</span>`).join('');
+  $('toType').hidden = !(mode === '속상한 일' || !GS);
+  $('paper').hidden = false; $('typed').hidden = true; $('typed').value = '';
+  $('mic').hidden = false; $('retry').hidden = false; $('talkNote').hidden = false;
+  $('micLabel').textContent = '말하기 시작'; $('retry').disabled = true; $('done').disabled = true; $('status').textContent = '';
+  if (!SR) switchToTyping();
+  render(); show('s-talk');
+}
+const ms = () => Math.round(performance.now() - take.t0);
+function render() {
+  if (!finals.length && !partial) { $('paper').innerHTML = `<span class="empty">${listening ? '잘 듣고 있어요. 천천히 말해 보세요.' : '마이크 버튼을 누르고 말하면, 여기에 내 말이 글자로 써져요.'}</span>`; return; }
+  $('paper').innerHTML = esc(finals.map(f => f.text).join(' ')) + (partial ? ' <span class="part">' + esc(partial) + '</span>' : '');
+}
+
+async function startAudio() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    chunks = []; mediaRec = new MediaRecorder(stream);
+    mediaRec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    mediaRec.start(1000);
+  } catch (e) { mediaRec = null; $('status').textContent = '녹음은 꺼져 있어요.'; }
+}
+function stopAudio() {
+  return new Promise(res => {
+    if (!mediaRec || mediaRec.state === 'inactive') return res(null);
+    mediaRec.onstop = () => { stream.getTracks().forEach(t => t.stop()); res(new Blob(chunks, { type: mediaRec.mimeType || 'audio/webm' })); };
+    mediaRec.stop();
+  });
+}
+function startRec() {
+  rec = new SR(); rec.lang = 'ko-KR'; rec.interimResults = true; rec.continuous = true;
+  rec.onresult = e => {
+    let inter = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const r = e.results[i], t = r[0].transcript.trim();
+      if (r.isFinal && t) { if (take.firstSpeechMs == null) take.firstSpeechMs = ms(); finals.push({ text: t, t: ms(), conf: +(r[0].confidence || 0).toFixed(2) }); }
+      else inter += t + ' ';
+    }
+    partial = inter.trim(); render();
+  };
+  rec.onerror = e => { take.events.push({ type: 'error', error: e.error, t: ms() }); if (e.error === 'not-allowed') { $('status').textContent = '마이크를 허용해 주세요.'; stopListen(); } };
+  rec.onend = () => { if (listening) { try { rec.start(); } catch (_) {} } };
+  rec.start();
+}
+async function startListen() {
+  listening = true; $('mic').classList.add('on'); $('micLabel').textContent = '잠깐 멈추기';
+  $('retry').disabled = false; $('done').disabled = false; $('status').textContent = '듣고 있어요';
+  take.events.push({ type: 'listen_start', t: ms() });
+  if (!mediaRec || mediaRec.state === 'inactive') await startAudio(); else if (mediaRec.state === 'paused') mediaRec.resume();
+  startRec(); render();
+}
+function stopListen() {
+  listening = false; $('mic').classList.remove('on'); $('micLabel').textContent = '이어서 말하기'; $('status').textContent = '';
+  if (rec) { rec.onend = null; try { rec.stop(); } catch (_) {} }
+  if (mediaRec && mediaRec.state === 'recording') mediaRec.pause();
+  partial = ''; take && take.events.push({ type: 'listen_stop', t: ms() }); render();
+}
+$('mic').onclick = () => listening ? stopListen() : startListen();
+$('retry').onclick = () => {
+  take.attempts.push({ text: finals.map(f => f.text).join(' '), discardedAt: ms() });
+  finals = []; partial = ''; render(); $('status').textContent = '괜찮아요, 처음부터 다시 말해 봐요';
+};
+
+function switchToTyping() {
+  if (listening) stopListen();
+  typing = true; take.inputMode = '글';
+  $('paper').hidden = true; $('typed').hidden = false; $('mic').hidden = true; $('retry').hidden = true;
+  $('talkNote').hidden = true; $('toType').hidden = true; $('done').disabled = false; $('typed').focus();
+}
+$('toType').onclick = switchToTyping;
+$('cancel').onclick = async () => { if (listening) stopListen(); await stopAudio(); reset(); };
+
+$('done').onclick = () => {
+  if (listening) stopListen();
+  if (cfg.support) { buildChecks(); show('s-check'); } else finish();
+};
+function buildChecks() {
+  $('checks').innerHTML = CHECKS.map((q, i) => `<div class="q"><p>${esc(q)}</p><div class="row">
+    <button data-q="${i}" data-a="네">네</button><button data-q="${i}" data-a="아니요">아니요</button><button data-q="${i}" data-a="잘 모르겠어요">잘 모르겠어요</button></div></div>`).join('');
+  $('checks').querySelectorAll('button').forEach(b => b.onclick = () => {
+    checkAns[CHECKS[b.dataset.q]] = b.dataset.a;
+    b.parentElement.querySelectorAll('button').forEach(x => x.classList.toggle('sel', x === b));
+    $('saveBtn').disabled = Object.keys(checkAns).length < CHECKS.length;
+  });
+  $('saveBtn').disabled = true;
+}
+$('backTalk').onclick = () => {
+  take.attempts.push({ text: typing ? $('typed').value : finals.map(f => f.text).join(' '), discardedAt: ms(), afterSelfCheck: checkAns });
+  checkAns = {}; finals = []; partial = ''; render(); show('s-talk');
+};
+$('saveBtn').onclick = finish;
+
+async function finish() {
+  $('saveBtn').disabled = true; $('done').disabled = true;
+  const blob = await stopAudio();
+  const meta = { ...take, endedAt: new Date().toISOString(), durationMs: ms(),
+    finalText: typing ? $('typed').value.trim() : finals.map(f => f.text).join(' '),
+    segments: typing ? [] : finals, retryCount: take.attempts.length, selfCheck: cfg.support ? checkAns : null,
+    audioType: blob ? blob.type : '' };
+  delete meta.t0;
+  let b64 = null;
+  if (blob && blob.size) b64 = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(',')[1]); fr.readAsDataURL(blob); });
+  $('thanksMsg').textContent = '저장하고 있어요…'; show('s-thanks');
+  call('saveTake', meta, b64)
+    .then(() => { $('thanksMsg').textContent = '네 이야기 잘 들었어요. 오늘도 수고했어요.'; })
+    .catch(() => { $('thanksMsg').textContent = '저장이 잘 안 됐어요. 선생님께 알려 주세요.'; })
+    .finally(() => setTimeout(reset, 4000));
+}
+function reset() { me = null; mode = null; take = null; mediaRec = null; show('s-no'); }
+}
+</script>
+</body>
+</html>
