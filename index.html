@@ -174,7 +174,7 @@ const PROMPTS = {
 const CHECKS = ['한 가지 일만 이야기했나요?', '언제, 어디서, 누가를 말했나요?', '일어난 순서대로 말했나요?', '처음 듣는 친구도 알 수 있게 말했나요?'];
 
 let cfg = null, me = null, mode = null, take = null;
-let rec = null, listening = false, finals = [], partial = '', mediaRec = null, chunks = [], stream = null, typing = false;
+let rec = null, recActive = false, listening = false, finals = [], partial = '', mediaRec = null, chunks = [], stream = null, typing = false;
 let checkAns = {};
 
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
@@ -259,7 +259,8 @@ function startRec() {
   };
   rec.onaudiostart = () => { take.events.push({ type: 'audio_start', t: ms() }); $('status').textContent = '잘 듣고 있어요'; };
   rec.onspeechstart = () => { $('status').textContent = '말소리가 들려요'; };
-  rec.onend = () => { if (listening) { try { rec.start(); } catch (_) {} } };
+  rec.onstart = () => { recActive = true; };
+  rec.onend = () => { recActive = false; if (listening) { try { rec.start(); } catch (_) {} } };
   rec.start();
 }
 async function startListen() {
@@ -275,17 +276,21 @@ function stopListen() {
   listening = false; $('mic').classList.remove('on'); $('micLabel').textContent = '이어서 말하기'; $('status').textContent = '';
   if (mediaRec && mediaRec.state === 'recording') mediaRec.pause();
   take && take.events.push({ type: 'listen_stop', t: ms() });
-  // 멈춘 뒤에 도착하는 마지막 문장까지 기다렸다가, 끝내 확정되지 않은 말은 그대로 살려 둔다
+  // 마지막 말이 글자로 확정될 때까지 기다렸다가 끝낸다.
+  // 안드로이드: 말이 끝나면 스스로 멈추므로 자연스럽게 끝나기를 최대 4초 기다린 뒤에야 멈춤 명령을 보냄
+  // PC·크롬북: 바로 멈춤 명령을 보내면 마지막 문장이 이어서 도착함
   return new Promise(resolve => {
     const done = () => {
       if (partial) { finals.push({ text: partial, t: ms(), conf: null, interim: true }); partial = ''; }
-      render(); resolve();
+      $('status').textContent = ''; render(); resolve();
     };
-    if (!rec) return done();
+    if (!rec || !recActive) return done();
     const r = rec; let fin = false;
-    const finish = () => { if (!fin) { fin = true; done(); } };
-    r.onend = finish; setTimeout(finish, 1500);
-    try { r.stop(); } catch (_) { finish(); }
+    const finish = () => { if (!fin) { fin = true; clearTimeout(t1); clearTimeout(t2); done(); } };
+    $('status').textContent = '마지막 말을 글자로 적고 있어요. 잠깐만 기다려 주세요…';
+    r.onend = () => { recActive = false; finish(); };
+    const t1 = setTimeout(() => { try { r.stop(); } catch (_) { finish(); } }, IS_ANDROID ? 4000 : 0);
+    const t2 = setTimeout(finish, IS_ANDROID ? 6000 : 2500);
   });
 }
 $('mic').onclick = () => listening ? stopListen() : startListen();
@@ -304,9 +309,9 @@ $('toType').onclick = switchToTyping;
 $('cancel').onclick = async () => { if (listening) await stopListen(); await stopAudio(); reset(); };
 
 $('done').onclick = async () => {
-  $('done').disabled = true;
+  $('done').disabled = true; $('mic').disabled = true; $('retry').disabled = true;
   if (listening) await stopListen();
-  $('done').disabled = false;
+  $('done').disabled = false; $('mic').disabled = false; $('retry').disabled = false;
   if (cfg.support) { buildChecks(); show('s-check'); } else finish();
 };
 function buildChecks() {
