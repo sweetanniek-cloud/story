@@ -139,6 +139,7 @@ textarea.paper{width:100%;border:0;resize:vertical;user-select:text;color:var(--
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
 
 /* 서버 연결: Apps Script 안이면 google.script.run, 아니면 미리보기용 가짜 저장소 */
 /* ▼ Apps Script 웹 앱 주소를 따옴표 안에 붙여 넣으세요 (…/exec 로 끝나는 주소) */
@@ -189,6 +190,7 @@ call('getStudentConfig').then(c => {
   });
 }).catch(e => { $('nos').style.display = 'block'; $('nos').textContent = '불러오지 못했어요: ' + e.message; });
 if (!GS && !API_URL) { $('warn').textContent = '미리보기 화면이에요. 여기서는 마이크가 막혀 있으니 "글로 쓸래요"를 눌러 시험해 보세요. 기록은 저장되지 않아요.'; $('warn').style.display = 'block'; }
+else if (/; wv\)|KAKAOTALK|NAVER|Instagram|FBAN|Line\//i.test(navigator.userAgent)) { $('warn').textContent = '앱 안에서 열린 화면이라 말이 글자로 바뀌지 않아요. 오른쪽 위 메뉴에서 "다른 브라우저로 열기" → 크롬을 눌러 주세요.'; $('warn').style.display = 'block'; }
 else if (!SR) $('warn').style.display = 'block';
 
 document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
@@ -236,7 +238,7 @@ function stopAudio() {
   });
 }
 function startRec() {
-  rec = new SR(); rec.lang = 'ko-KR'; rec.interimResults = true; rec.continuous = true;
+  rec = new SR(); rec.lang = 'ko-KR'; rec.interimResults = true; rec.continuous = !IS_ANDROID;  // 안드로이드는 연속 모드에서 같은 문장이 겹쳐 찍혀서 한 문장씩 받고 다시 시작
   rec.onresult = e => {
     let inter = '';
     for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -246,7 +248,17 @@ function startRec() {
     }
     partial = inter.trim(); render();
   };
-  rec.onerror = e => { take.events.push({ type: 'error', error: e.error, t: ms() }); if (e.error === 'not-allowed') { $('status').textContent = '마이크를 허용해 주세요.'; stopListen(); } };
+  rec.onerror = e => {
+    take.events.push({ type: 'error', error: e.error, t: ms() });
+    const msg = { 'not-allowed': '마이크 사용이 허용되지 않았어요. 주소창 왼쪽 자물쇠를 눌러 마이크를 허용해 주세요.',
+      'service-not-allowed': '이 브라우저에서는 음성 인식을 쓸 수 없어요. 크롬으로 열어 주세요.',
+      'network': '음성 인식 서버에 연결되지 않아요. 인터넷이나 학교 네트워크를 확인해 주세요.',
+      'audio-capture': '마이크를 찾을 수 없어요. 마이크나 헤드셋 연결을 확인해 주세요.',
+      'language-not-supported': '한국어 음성 인식을 쓸 수 없는 환경이에요.' }[e.error];
+    if (msg) { $('status').textContent = msg + ' (' + e.error + ')'; stopListen(); $('status').textContent = msg + ' (' + e.error + ')'; }
+  };
+  rec.onaudiostart = () => { take.events.push({ type: 'audio_start', t: ms() }); $('status').textContent = '잘 듣고 있어요'; };
+  rec.onspeechstart = () => { $('status').textContent = '말소리가 들려요'; };
   rec.onend = () => { if (listening) { try { rec.start(); } catch (_) {} } };
   rec.start();
 }
@@ -254,8 +266,10 @@ async function startListen() {
   listening = true; $('mic').classList.add('on'); $('micLabel').textContent = '잠깐 멈추기';
   $('retry').disabled = false; $('done').disabled = false; $('status').textContent = '듣고 있어요';
   take.events.push({ type: 'listen_start', t: ms() });
-  if (!mediaRec || mediaRec.state === 'inactive') await startAudio(); else if (mediaRec.state === 'paused') mediaRec.resume();
-  startRec(); render();
+  try { startRec(); } catch (e) { $('status').textContent = '음성 인식을 시작하지 못했어요: ' + e.message; }
+  // 안드로이드는 마이크를 한 곳에서만 쓸 수 있어, 녹음을 같이 켜면 음성 인식이 멈춤 → 안드로이드에서는 글자만 기록
+  if (!IS_ANDROID) { if (!mediaRec || mediaRec.state === 'inactive') await startAudio(); else if (mediaRec.state === 'paused') mediaRec.resume(); }
+  render();
 }
 function stopListen() {
   listening = false; $('mic').classList.remove('on'); $('micLabel').textContent = '이어서 말하기'; $('status').textContent = '';
