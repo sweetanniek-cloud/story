@@ -43,6 +43,9 @@ button{cursor:pointer;font-family:inherit}
 .keypad button{font:400 32px "Jua","Gaegu",sans-serif;aspect-ratio:1.5;border:0;border-radius:24px;background:#fff;box-shadow:0 5px 0 #f3d4bd;color:var(--ink)}
 .keypad button:active{transform:translateY(3px);box-shadow:0 2px 0 #f3d4bd}
 .keypad .k-sub{font-size:20px;background:#fff6ee;color:var(--soft)}
+.moodpick{background:#fff;border:3px solid #ffe3cf;border-radius:24px;padding:12px 16px;margin:0 0 14px}
+.mini-faces{display:flex;gap:10px;flex-wrap:wrap}.mini-faces button{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff8f1;border:3px solid transparent;border-radius:18px;padding:6px 10px;font:400 16px "Jua",sans-serif;color:var(--ink)}
+.mini-faces button svg{width:52px;height:52px}.mini-faces button.sel{border-color:#f08a5d;background:#fff}
 .faces{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 22px}
 @media(max-width:620px){.faces{grid-template-columns:repeat(2,1fr)}}
 .face{background:#fff;border:3px solid #ffe3cf;border-radius:30px;padding:14px 8px 12px;box-shadow:0 6px 0 #ffe3cf;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s}
@@ -224,6 +227,10 @@ textarea.paper{width:100%;border:0;resize:vertical;user-select:text;color:var(--
     <p class="eyebrow">이런 일이 있었어요</p>
     <h1>내 이야기를 모아 봤어요</h1>
     <p class="sub">다시 읽어 보고, 괜찮으면 "다 됐어요"를 눌러요.</p>
+    <div class="moodpick">
+      <p class="sumq" id="moodQ">지금 내 마음은 이 표정이 맞아? 다르면 눌러서 바꿔 줘.</p>
+      <div class="mini-faces" id="moodRow"></div>
+    </div>
     <div class="check" id="sumList"></div>
     <div class="row">
       <button class="big line" id="sumBack">처음부터 다시</button>
@@ -300,6 +307,7 @@ const FOLLOW = {
   whenwhere: { id: 'whenwhere', text: '언제, 어디에서 있었던 일이야?' },
   said: { id: 'said', text: '그때 친구가 한 말과 네가 한 말을 그대로 알려 줄래? 아무 말도 없었으면 "아무 말도 안 했어"라고 해 줘.' },
   before: { id: 'before', text: '그 일이 있기 전에는 무슨 일이 있었어?' },
+  thanks: { id: 'thanks', text: '친구에게 고맙다는 말을 했어? 어떤 말로 했는지 그대로 알려 줘.' },
   sorry: { id: 'sorry', text: '친구에게 사과했어? 어떤 말로 했는지 그대로 알려 줘.' }
 };
 const RULES = {
@@ -308,12 +316,14 @@ const RULES = {
   said: /(라고|이라고|라구|하고 ?말했|하지 ?마|그만해|싫어|미안해|아무 ?말|["'“”‘’])/,
   before: /(왜냐하면|때문|해서|니까|는데|더니|그래서|먼저|하다가|하려고|려고)/,
   sorry: /(미안|사과|죄송)/,
+  thanks: /(고마워|고맙다고|고맙다 ?했|고맙다고 했|땡큐|thank)/,
   someone: /(친구|누가|애가|얘가|걔가|형|오빠|언니|누나|동생|선생님)/
 };
-const ORDER = { '경험 이야기': ['who', 'whenwhere'], '속상한 일': ['who', 'whenwhere', 'said', 'before'], '잘못 인정': ['who', 'whenwhere', 'said', 'sorry', 'before'] };
+const ORDER = { '경험 이야기': ['who', 'whenwhere', 'thanks'], '속상한 일': ['who', 'whenwhere', 'said', 'before'], '잘못 인정': ['who', 'whenwhere', 'said', 'sorry', 'before'] };
 const MAX_FOLLOW = 3;
 /* 표정을 '기뻐요'나 '그냥 그래요'로 골라도 속상한 내용이면 속상한 일로 이어서 물어요 */
-const COMPLAIN_RE = /(속상|불편|화가|화나|짜증|싫었|싫어|억울|기분 ?나빴|기분이 ?나빠|슬펐|무서|괴롭|힘들었|하지 ?마|밀었|밀쳤|때렸|때려|발로|꼬집|잡아당|가져가|가지고 가|가져갔|뺏|던졌|망가|숨겼|놀렸|놀려|욕|바보|멍청|비웃|새치기|시끄|떠들|방해|끼어들|뭐라 ?뭐라|뭐라고 해|장난쳐)/;
+const STRONG_COMPLAIN_RE = /(속상|불편|화가|화나|짜증|싫었|억울|기분 ?나빴|기분이 ?나빠|기분이 ?나쁘|기분 ?나쁘|슬펐|무서|괴롭|힘들었|부끄러|창피)/;
+const COMPLAIN_RE = /(속상|불편|화가|화나|짜증|싫었|싫어|억울|기분 ?나빴|기분이 ?나빠|슬펐|무서|괴롭|힘들었|하지 ?마|밀었|밀쳤|때렸|때려|발로|꼬집|잡아당|가져가|가지고 가|가져갔|뺏|던졌|망가|숨겼|놀렸|놀려|욕|바보|멍청|비웃|꼴등|꼴찌|소문|거짓말|치고|길막|새치기|시끄|떠들|방해|끼어들|뭐라 ?뭐라|뭐라고 해|장난쳐)/;
 function namesOf(r) { const out = new Set(); if (r.name) { out.add(r.name); if (r.name.length === 3) out.add(r.name.slice(1)); } return [...out].filter(n => n.length >= 2); }
 function findMentions(text) {
   let t = ' ' + String(text || '') + ' '; const hit = [];
@@ -326,18 +336,22 @@ function findMentions(text) {
 }
 function detect(text) {
   const t = String(text || '');
-  const found = { when: RULES.when.test(t), where: RULES.where.test(t), said: RULES.said.test(t), before: RULES.before.test(t), sorry: RULES.sorry.test(t) };
+  const found = { when: RULES.when.test(t), where: RULES.where.test(t), said: RULES.said.test(t), before: RULES.before.test(t), sorry: RULES.sorry.test(t), thanks: RULES.thanks.test(t) };
   found.mentions = findMentions(t); found.who = found.mentions.length > 0; found.someone = RULES.someone.test(t);
   if (mode !== '잘못 인정') delete found.sorry;
+  if (mode !== '경험 이야기') delete found.thanks;
   return found;
 }
 function buildFollowUps(text) {
-  if (mode === '경험 이야기' && COMPLAIN_RE.test(String(text || ''))) { mode = '속상한 일'; take.mode = '속상한 일'; take.modeAuto = '경험 이야기에서 내용으로 바꿈'; }
+  const goodWords = /(고마|고맙|도와|양보|빌려 ?주|빌려 ?줘|빌려 ?줬|나눠|위로|칭찬|사과했|화해|챙겨|알려 ?줬|[어아여해] ?주었|[어아여해] ?줬|좋아졌|착해졌)/.test(String(text || ''));
+  take.good = goodWords;
+  if (mode === '경험 이야기' && STRONG_COMPLAIN_RE.test(String(text || '')) || (mode === '경험 이야기' && !goodWords && COMPLAIN_RE.test(String(text || '')))) { mode = '속상한 일'; take.mode = '속상한 일'; take.modeAuto = '경험 이야기에서 내용으로 바꿈'; }
   const f = detect(text); take.detected = { ...f, mentions: f.mentions.slice(), length: String(text || '').length };
   const list = [];
   ORDER[mode].forEach(k => {
     if (k === 'who') { if (f.who) whoSel = new Set(f.mentions); else list.push(FOLLOW.who); return; }
-    if (k === 'whenwhere') { if (!f.when && !f.where) list.push(FOLLOW.whenwhere); else if (!f.when) list.push(FOLLOW.when); else if (!f.where) list.push(FOLLOW.where); return; }
+    if (k === 'whenwhere') { if (!f.when) list.push(FOLLOW.when); return; }  // 장소는 대부분 교실이라 묻지 않음
+    if (k === 'thanks' && (!(f.who || f.someone) || !take.good)) return;
     if (!f[k]) list.push(FOLLOW[k]);
   });
   const who = list.filter(q => q.type === 'who'), rest = list.filter(q => q.type !== 'who').slice(0, MAX_FOLLOW);
@@ -479,12 +493,22 @@ function nextQuestion() {
   if (qi === 0 && qs.length === 1) {
     const first = answers.find(a => a.id === 'what');
     qs = qs.concat(buildFollowUps(first ? first.text : ''));
-    if (whoSel.size && !qs.some(q => q.type === 'who')) answers.push({ id: 'who', q: '(처음 이야기에서 찾음)', who: [...whoSel], text: '', skipped: false, auto: true });
+    if (whoSel.size && !qs.some(q => q.type === 'who')) answers.push({ id: 'who', q: '누구와 (처음 이야기에서 찾음)', who: [...whoSel], text: '', skipped: false, auto: true });
   }
   qi++;
   if (qi < qs.length) showQuestion(); else showSummary();
 }
+function drawMoodRow() {
+  $('moodRow').innerHTML = [...document.querySelectorAll('#s-mode .face')].map(b => `<button data-m="${b.dataset.mood}" class="${b.dataset.mood === mood ? 'sel' : ''}">${b.querySelector('svg').outerHTML}<span>${b.querySelector('span').textContent}</span></button>`).join('');
+  $('moodRow').querySelectorAll('button').forEach(b => b.onclick = () => {
+    if (b.dataset.m === mood) return;
+    take.moodChanges = (take.moodChanges || []).concat([{ from: mood, to: b.dataset.m, at: ms() }]);
+    mood = b.dataset.m; drawMoodRow();
+  });
+}
 function showSummary() {
+  if (!take.moodFirst) take.moodFirst = mood;
+  $('s-sum').querySelector('.moodpick').hidden = !mood; if (mood) drawMoodRow();
   $('sumList').innerHTML = answers.map(a => `<div class="q"><p class="sumq">${esc(a.q)}</p><p class="suma">${a.id === 'who' ? esc(a.who.length ? a.who.map(c => { const st = cfg.students.find(x => x.code === c) || {}, r = roster.find(x => x.code === c) || {}; return st.no + '번' + (r.name ? ' ' + r.name : ''); }).join(', ') : '잘 모르겠어요') : esc(a.text || '잘 모르겠어요')}</p></div>`).join('');
   show('s-sum');
 }
@@ -610,7 +634,7 @@ async function finish() {
   $('saveBtn').disabled = true; $('sumOk').disabled = true;
   const blob = await stopAudio();
   const meta = { ...take, endedAt: new Date().toISOString(), durationMs: ms(),
-    mood, pin: myPin, detected: take.detected || null,
+    mood, moodFirst: take.moodFirst || mood, pin: myPin, detected: take.detected || null,
     finalText: answers.filter(a => a.text).map(a => a.text).join(' / '),
     answers, others: (answers.find(a => a.id === 'who') || { who: [] }).who,
     segments: answers.flatMap(a => (a.segments || []).map(x => ({ ...x, q: a.id }))), retryCount: take.attempts.length, selfCheck: cfg.support ? checkAns : null,
