@@ -312,6 +312,8 @@ const RULES = {
 };
 const ORDER = { '경험 이야기': ['who', 'whenwhere'], '속상한 일': ['who', 'whenwhere', 'said', 'before'], '잘못 인정': ['who', 'whenwhere', 'said', 'sorry', 'before'] };
 const MAX_FOLLOW = 3;
+/* 표정을 '기뻐요'나 '그냥 그래요'로 골라도 속상한 내용이면 속상한 일로 이어서 물어요 */
+const COMPLAIN_RE = /(속상|불편|화가|화나|짜증|싫었|싫어|억울|기분 ?나빴|기분이 ?나빠|슬펐|무서|괴롭|힘들었|하지 ?마|밀었|밀쳤|때렸|때려|발로|꼬집|잡아당|가져가|가지고 가|가져갔|뺏|던졌|망가|숨겼|놀렸|놀려|욕|바보|멍청|비웃|새치기|시끄|떠들|방해|끼어들|뭐라 ?뭐라|뭐라고 해|장난쳐)/;
 function namesOf(r) { const out = new Set(); if (r.name) { out.add(r.name); if (r.name.length === 3) out.add(r.name.slice(1)); } return [...out].filter(n => n.length >= 2); }
 function findMentions(text) {
   let t = ' ' + String(text || '') + ' '; const hit = [];
@@ -330,6 +332,7 @@ function detect(text) {
   return found;
 }
 function buildFollowUps(text) {
+  if (mode === '경험 이야기' && COMPLAIN_RE.test(String(text || ''))) { mode = '속상한 일'; take.mode = '속상한 일'; take.modeAuto = '경험 이야기에서 내용으로 바꿈'; }
   const f = detect(text); take.detected = { ...f, mentions: f.mentions.slice(), length: String(text || '').length };
   const list = [];
   ORDER[mode].forEach(k => {
