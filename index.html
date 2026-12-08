@@ -106,6 +106,9 @@ textarea.paper{width:100%;border:0;resize:vertical;user-select:text;color:var(--
 .warn{background:#fff6dc;color:#6b4a12;border:1px solid #f3dba0;border-radius:16px;padding:12px 16px;margin-bottom:16px;display:none;font-size:15px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
 .who{font-size:15px;color:var(--soft);margin:0 0 14px}
+.grid .who-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
+.grid .who-btn b{font:400 26px "Jua",sans-serif}.grid .who-btn span{font:400 17px "Jua","Noto Sans KR",sans-serif;word-break:keep-all}
+#whoGrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
 .grid button.sel{background:var(--leaf);color:#fff;border-color:var(--leaf);box-shadow:0 4px 0 #557d52}
 .sumq{font:400 17px "Jua","Noto Sans KR",sans-serif;color:var(--soft);margin:0 0 4px}.suma{font:700 25px/1.5 "Gaegu","Noto Sans KR",sans-serif;margin:0}
 </style>
@@ -208,7 +211,7 @@ textarea.paper{width:100%;border:0;resize:vertical;user-select:text;color:var(--
     <p class="eyebrow">이런 일이 있었어요</p>
     <h1 id="whoQ">누구와 있었던 일이야?</h1>
     <p class="who" id="whoProg"></p>
-    <p class="sub">친구 번호를 눌러 주세요. 여러 명이면 모두 눌러요.</p>
+    <p class="sub">함께 있었던 친구를 눌러 주세요. 여러 명이면 모두 눌러요.</p>
     <div class="grid" id="whoGrid"></div>
     <div class="row" style="margin-top:18px">
       <button class="big go" id="whoNext">다음</button>
@@ -267,13 +270,15 @@ const call = (fn, ...args) => new Promise((res, rej) => {
   if (GS) return google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args);
   res(mock[fn](...args));
 });
+const FAKE_NAMES = ['가온','나래','다온','라희','마루','바다','사랑','아라','자람','차오','카이','타라','파랑','하늘','한결','해솔','보라','새봄','이슬','초롱'];
+const mockRoster = () => [1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21].map((n, i) => ({ no: n, code: 'S' + String(n).padStart(2, '0'), name: '(예시)' + FAKE_NAMES[i] }));
 const mock = {
   getStudentConfig() {
     const phase = new URLSearchParams(location.search).get('phase') || (location.hash === '#basic' ? '기초' : '중재');
     return { phase, support: phase === '중재', students: [1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21].map(n => ({ no: n, code: 'S' + String(n).padStart(2, '0') })) };
   },
-  studentLogin(code, pin) { const p = JSON.parse(localStorage.getItem('mockPins') || '{}'); if (!p[code]) return { status: 'new' }; if (!pin) return { status: 'enter' }; return { status: p[code] === pin ? 'ok' : 'wrong' }; },
-  studentSetPin(code, pin) { const p = JSON.parse(localStorage.getItem('mockPins') || '{}'); if (p[code]) return { status: 'exists' }; p[code] = pin; localStorage.setItem('mockPins', JSON.stringify(p)); return { status: 'ok' }; },
+  studentLogin(code, pin) { const p = JSON.parse(localStorage.getItem('mockPins') || '{}'); if (!p[code]) return { status: 'new' }; if (!pin) return { status: 'enter' }; return p[code] === pin ? { status: 'ok', roster: mockRoster() } : { status: 'wrong' }; },
+  studentSetPin(code, pin) { const p = JSON.parse(localStorage.getItem('mockPins') || '{}'); if (p[code]) return { status: 'exists' }; p[code] = pin; localStorage.setItem('mockPins', JSON.stringify(p)); return { status: 'ok', roster: mockRoster() }; },
   saveTake(meta) { try { const a = JSON.parse(localStorage.getItem('mockTakes') || '[]'); a.push(meta); localStorage.setItem('mockTakes', JSON.stringify(a)); } catch (_) {} return { saved: true }; }
 };
 
@@ -343,6 +348,7 @@ else if (!SR) $('warn').style.display = 'block';
 
 
 /* ---------- 비밀번호 ---------- */
+let roster = [];
 let pinMode = 'enter', pinBuf = '', pinFirst = '', myPin = '', pinBusy = false;
 function drawDots() { $('dots').querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i < pinBuf.length)); }
 function pinScreen(m, msg) {
@@ -374,14 +380,14 @@ function pinFull() {
     if (pinBuf !== pinFirst) { pinScreen('new', '두 번 누른 숫자가 달라요. 처음부터 다시 만들어 볼까?'); return; }
     pinBusy = true; const p = pinBuf;
     call('studentSetPin', me.code, p).then(r => { pinBusy = false;
-      if (r.status === 'ok') { pinBuf = p; pinDone(); } else pinScreen('enter', '이미 비밀번호가 있어요. 내 비밀번호를 눌러 줘.');
+      if (r.status === 'ok') { roster = r.roster || []; pinBuf = p; pinDone(); } else pinScreen('enter', '이미 비밀번호가 있어요. 내 비밀번호를 눌러 줘.');
     }).catch(e => { pinBusy = false; wrongPin(e.message); });
     return;
   }
   if (pinMode === 'enter') {
     pinBusy = true; const p = pinBuf;
     call('studentLogin', me.code, p).then(r => { pinBusy = false;
-      if (r.status === 'ok') { pinBuf = p; pinDone(); }
+      if (r.status === 'ok') { roster = r.roster || []; pinBuf = p; pinDone(); }
       else if (r.status === 'locked') pinScreen('locked');
       else if (r.status === 'new') pinScreen('new');
       else wrongPin('앗, 다른 숫자예요. 다시 눌러 볼래?');
@@ -421,7 +427,7 @@ function showQuestion() {
   const q = qs[qi];
   if (q.type === 'who') {
     $('whoQ').textContent = q.text; $('whoProg').textContent = progText();
-    $('whoGrid').innerHTML = cfg.students.filter(x => x.no !== me.no).map(x => `<button data-code="${esc(x.code)}" class="${whoSel.has(x.code) ? 'sel' : ''}">${x.no}</button>`).join('');
+    $('whoGrid').innerHTML = cfg.students.filter(x => x.no !== me.no).map(x => { const nmx = (roster.find(r => r.code === x.code) || {}).name || ''; return `<button data-code="${esc(x.code)}" class="who-btn ${whoSel.has(x.code) ? 'sel' : ''}"><b>${x.no}</b>${nmx ? `<span>${esc(nmx)}</span>` : ''}</button>`; }).join('');
     $('whoGrid').querySelectorAll('button').forEach(b => b.onclick = () => { const c = b.dataset.code; whoSel.has(c) ? whoSel.delete(c) : whoSel.add(c); b.classList.toggle('sel'); });
     show('s-who'); return;
   }
@@ -446,7 +452,7 @@ function nextQuestion() {
   if (qi < qs.length) showQuestion(); else showSummary();
 }
 function showSummary() {
-  $('sumList').innerHTML = answers.map(a => `<div class="q"><p class="sumq">${esc(a.q)}</p><p class="suma">${a.id === 'who' ? esc(a.who.length ? a.who.map(c => (cfg.students.find(x => x.code === c) || {}).no + '번').join(', ') : '잘 모르겠어요') : esc(a.text || '잘 모르겠어요')}</p></div>`).join('');
+  $('sumList').innerHTML = answers.map(a => `<div class="q"><p class="sumq">${esc(a.q)}</p><p class="suma">${a.id === 'who' ? esc(a.who.length ? a.who.map(c => { const st = cfg.students.find(x => x.code === c) || {}, r = roster.find(x => x.code === c) || {}; return st.no + '번' + (r.name ? ' ' + r.name : ''); }).join(', ') : '잘 모르겠어요') : esc(a.text || '잘 모르겠어요')}</p></div>`).join('');
   show('s-sum');
 }
 $('whoNext').onclick = () => { answers.push({ id: 'who', q: qs[qi].text, who: [...whoSel], text: '', skipped: whoSel.size === 0 }); nextQuestion(); };
@@ -586,7 +592,7 @@ async function finish() {
     .catch(() => { $('thanksMsg').textContent = '저장이 잘 안 됐어요. 선생님께 알려 주세요.'; })
     .finally(() => setTimeout(reset, 4000));
 }
-function reset() { myPin = ''; me = null; mode = null; take = null; mediaRec = null; $('sumOk').disabled = false; show('s-no'); }
+function reset() { myPin = ''; roster = []; me = null; mode = null; take = null; mediaRec = null; $('sumOk').disabled = false; show('s-no'); }
 }
 </script>
 </body>
