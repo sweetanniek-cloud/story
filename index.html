@@ -271,7 +271,7 @@ const call = (fn, ...args) => new Promise((res, rej) => {
   res(mock[fn](...args));
 });
 const FAKE_NAMES = ['가온','나래','다온','라희','마루','바다','사랑','아라','자람','차오','카이','타라','파랑','하늘','한결','해솔','보라','새봄','이슬','초롱'];
-const mockRoster = () => [1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21].map((n, i) => ({ no: n, code: 'S' + String(n).padStart(2, '0'), name: '(예시)' + FAKE_NAMES[i] }));
+const mockRoster = () => [1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21].map((n, i) => ({ no: n, code: 'S' + String(n).padStart(2, '0'), name: '김' + FAKE_NAMES[i] }));
 const mock = {
   getStudentConfig() {
     const phase = new URLSearchParams(location.search).get('phase') || (location.hash === '#basic' ? '기초' : '중재');
@@ -283,42 +283,62 @@ const mock = {
 };
 
 const CARDS = {
-  '경험 이야기': ['언제', '어디서', '누가', '무슨 일이 (순서대로)', '내 느낌', '어떻게 끝났어'],
-  '속상한 일': ['언제', '어디서', '누가', '무슨 일이 (순서대로)', '내 느낌', '바라는 것'],
-  '잘못 인정': ['언제', '어디서', '누구에게', '무슨 일이 (순서대로)', '친구 마음', '다음에는']
+  '경험 이야기': ['언제', '어디서', '누구와', '무슨 일이'],
+  '속상한 일': ['언제', '어디서', '누구와', '무슨 일이', '서로 한 말'],
+  '잘못 인정': ['언제', '어디서', '누구에게', '무슨 일이', '사과']
 };
+/* 처음 이야기 하나만 듣고, 빠진 것만 되묻기 (돈 드는 AI 없이 낱말 규칙으로 판별) */
 const QUESTIONS = {
-  '경험 이야기': [
-    { id: 'what', text: '어떤 일이 있었는지 들려줄래?' },
-    { id: 'when', text: '언제 있었던 일이야?' },
-    { id: 'where', text: '어디에서 있었던 일이야?' },
-    { id: 'who', text: '누구와 있었던 일이야?', type: 'who' },
-    { id: 'end', text: '그 일은 어떻게 끝났어?' },
-    { id: 'feel', text: '그때 기분이 어땠어?' }
-  ],
-  '속상한 일': [
-    { id: 'what', text: '어떤 일이 있었는지 천천히 들려줄래?' },
-    { id: 'whenwhere', text: '언제, 어디에서 있었던 일이야?' },
-    { id: 'who', text: '누구와 있었던 일이야?', type: 'who' },
-    { id: 'before', text: '그 일이 있기 전에는 무슨 일이 있었어?' },
-    { id: 'said', text: '그때 친구는 뭐라고 말했어? 너는 뭐라고 했어?' },
-    { id: 'stop', text: '친구에게 "하지 마"라고 말했어? 친구는 어떻게 했어?' },
-    { id: 'intent', text: '친구가 일부러 그랬을까, 실수였을까? 왜 그렇게 생각해?' },
-    { id: 'sorry', text: '사과를 주고받았어? 어떤 말로 했어?' },
-    { id: 'feel', text: '그때 기분은 어땠어?' },
-    { id: 'want', text: '어떻게 되면 좋겠어?' }
-  ],
-  '잘못 인정': [
-    { id: 'what', text: '어떤 일이 있었는지 들려줄래?' },
-    { id: 'whenwhere', text: '언제, 어디에서 있었던 일이야?' },
-    { id: 'who', text: '누구에게 한 일이야?', type: 'who' },
-    { id: 'before', text: '그 일이 있기 전에는 무슨 일이 있었어?' },
-    { id: 'why', text: '그때 왜 그렇게 했어?' },
-    { id: 'other', text: '그때 친구 마음은 어땠을까?' },
-    { id: 'sorry', text: '어떤 말로 사과했어? 친구는 뭐라고 했어?' },
-    { id: 'next', text: '다음에 비슷한 일이 생기면 어떻게 말할 수 있을까?' }
-  ]
+  '경험 이야기': [{ id: 'what', text: '어떤 일이 있었는지 들려줄래?' }],
+  '속상한 일': [{ id: 'what', text: '어떤 일이 있었는지 천천히 들려줄래?' }],
+  '잘못 인정': [{ id: 'what', text: '어떤 일이 있었는지 들려줄래?' }]
 };
+const FOLLOW = {
+  who: { id: 'who', text: '누구와 있었던 일이야?', type: 'who' },
+  when: { id: 'when', text: '언제 있었던 일이야?' },
+  where: { id: 'where', text: '어디에서 있었던 일이야?' },
+  whenwhere: { id: 'whenwhere', text: '언제, 어디에서 있었던 일이야?' },
+  said: { id: 'said', text: '그때 친구는 뭐라고 말했어? 너는 뭐라고 했어?' },
+  before: { id: 'before', text: '그 일이 있기 전에는 무슨 일이 있었어?' },
+  sorry: { id: 'sorry', text: '친구에게 사과했어? 어떤 말로 했어?' }
+};
+const RULES = {
+  when: /(오늘|어제|아까|방금|아침|점심|저녁|쉬는 ?시간|교시|수업|급식|방과 ?후|하교|등교|체육|수학|국어|과학|사회|음악|미술|영어|창체|시간에|때|요일|주말|전에|후에|끝나고|시작)/,
+  where: /(교실|복도|운동장|강당|체육관|급식실|식당|화장실|계단|도서관|도서실|과학실|음악실|미술실|보건실|자리|책상|사물함|신발장|교문|놀이터|버스|학원|집|에서)/,
+  said: /(라고|이라고|하고 ?말|말했|말을|말해|했다고|하지 ?마|싫어|그만|미안|["'“”‘’])/,
+  before: /(왜냐하면|때문|해서|니까|는데|더니|그래서|먼저|하다가|하려고|려고)/,
+  sorry: /(미안|사과|죄송)/,
+  someone: /(친구|누가|애가|얘가|걔가|형|오빠|언니|누나|동생|선생님)/
+};
+const ORDER = { '경험 이야기': ['who', 'whenwhere'], '속상한 일': ['who', 'whenwhere', 'said', 'before'], '잘못 인정': ['who', 'whenwhere', 'before', 'sorry'] };
+const MAX_FOLLOW = 3;
+function namesOf(r) { const out = new Set(); if (r.name) { out.add(r.name); if (r.name.length === 3) out.add(r.name.slice(1)); } return [...out].filter(n => n.length >= 2); }
+function findMentions(text) {
+  let t = ' ' + String(text || '') + ' '; const hit = [];
+  const pairs = []; roster.forEach(r => namesOf(r).forEach(n => pairs.push([n, r]))); pairs.sort((a, b) => b[0].length - a[0].length);
+  pairs.forEach(([n, r]) => {
+    const re = new RegExp('(^|[^가-힣]|(?<=[랑고와과도이가는을를테게서]))' + n + '(?=$|[^가-힣]|[이아야가는은을를랑하한에와과도의만께네])', 'g');
+    if (re.test(t)) { if (r.code !== me.code && !hit.includes(r.code)) hit.push(r.code); t = t.replace(re, '$1 '); }
+  });
+  return hit;
+}
+function detect(text) {
+  const t = String(text || '');
+  const found = { when: RULES.when.test(t), where: RULES.where.test(t), said: RULES.said.test(t), before: RULES.before.test(t), sorry: RULES.sorry.test(t) };
+  found.mentions = findMentions(t); found.who = found.mentions.length > 0; found.someone = RULES.someone.test(t);
+  return found;
+}
+function buildFollowUps(text) {
+  const f = detect(text); take.detected = { ...f, mentions: f.mentions.slice(), length: String(text || '').length };
+  const list = [];
+  ORDER[mode].forEach(k => {
+    if (k === 'who') { if (f.who) whoSel = new Set(f.mentions); else list.push(FOLLOW.who); return; }
+    if (k === 'whenwhere') { if (!f.when && !f.where) list.push(FOLLOW.whenwhere); else if (!f.when) list.push(FOLLOW.when); else if (!f.where) list.push(FOLLOW.where); return; }
+    if (!f[k]) list.push(FOLLOW[k]);
+  });
+  const who = list.filter(q => q.type === 'who'), rest = list.filter(q => q.type !== 'who').slice(0, MAX_FOLLOW);
+  return who.concat(rest).map(q => ({ ...q, follow: true }));
+}
 const PROMPTS = {
   '잘못 인정': '어떤 일이 있었는지 들려줄래?',
   '경험 이야기': '어떤 일이 있었는지 들려줄래?',
@@ -410,19 +430,23 @@ document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
   startTalk();
 });
 $('calmYes').onclick = () => startTalk();
-$('calmNo').onclick = () => { $('thanksMsg').textContent = '괜찮아요. 조금 쉬었다가 다시 와도 되고, 선생님께 바로 말해도 돼요. 언제든 여기 있을게요.'; show('s-thanks'); setTimeout(reset, 6000); };
+$('calmNo').onclick = () => { $('thanksMsg').textContent = '괜찮아요. 조금 쉬었다가 다시 와도 되고, 선생님께 바로 말해도 돼요. 언제든 여기 있을게요.'; show('s-thanks'); resetLater(6000); };
 
 function startTalk() {
   take = { id: me.code + '_' + new Date().toISOString().replace(/[:.]/g, '-'), student: me.code, mode, phase: cfg.phase, support: cfg.support,
            prompt: PROMPTS[mode], startedAt: new Date().toISOString(), t0: performance.now(), attempts: [], events: [],
            device: navigator.userAgent.slice(0, 120), inputMode: '음성', mood };
-  typing = !SR; checkAns = {}; qs = QUESTIONS[mode].map(q => ({ ...q })); qi = 0;
-  const first = { '기쁨': '어떤 기쁜 일이 있었어? 들려줄래?', '보통': '오늘 학교에서 어떤 일이 있었어?', '슬픔': '어떤 슬픈 일이 있었는지 천천히 들려줄래?', '화남': '어떤 일 때문에 화가 났는지 천천히 들려줄래?' }[mood]; if (first) qs[0].text = first; answers = []; whoSel = new Set();
-  $('cards').hidden = !cfg.support;
+  typing = !SR; checkAns = {}; initQs();
+  $('cards').hidden = false;
   $('cards').innerHTML = CARDS[mode].map(t => `<span class="card">${esc(t)}</span>`).join('');
   showQuestion();
 }
-function progText() { return me.no + '번 · ' + ({ '속상한 일': '속상한 일이 있었어요', '잘못 인정': '내가 잘못한 일이 있어요' }[mode] || '이런 일이 있었어요') + ' · ' + (qi + 1) + ' / ' + qs.length; }
+function initQs() {
+  qs = QUESTIONS[mode].map(q => ({ ...q })); qi = 0; answers = []; whoSel = new Set(); if (take) take.detected = null;
+  const first = { '기쁨': '어떤 기쁜 일이 있었어? 들려줄래?', '보통': '오늘 학교에서 어떤 일이 있었어?', '슬픔': '어떤 슬픈 일이 있었는지 천천히 들려줄래?', '화남': '어떤 일 때문에 화가 났는지 천천히 들려줄래?' }[mood];
+  if (first) qs[0].text = first;
+}
+function progText() { return me.no + '번 · ' + ({ '속상한 일': '속상한 일이 있었어요', '잘못 인정': '내가 잘못한 일이 있어요' }[mode] || '이런 일이 있었어요') + (qi > 0 ? ' · 조금만 더 알려 줘' : ''); }
 function showQuestion() {
   const q = qs[qi];
   if (q.type === 'who') {
@@ -431,12 +455,12 @@ function showQuestion() {
     $('whoGrid').querySelectorAll('button').forEach(b => b.onclick = () => { const c = b.dataset.code; whoSel.has(c) ? whoSel.delete(c) : whoSel.add(c); b.classList.toggle('sel'); });
     show('s-who'); return;
   }
-  finals = []; partial = ''; take.qStart = ms();
+  finals = []; partial = ''; take.qStart = ms(); $('cards').hidden = qi > 0;
   $('prompt').textContent = q.text; $('who2').textContent = progText();
   $('typed').value = ''; usedVoice = false; usedTyped = false;
   $('mic').hidden = !SR; $('retry').hidden = false; $('toType').hidden = true; $('talkNote').hidden = qi > 0;
   $('done').disabled = false; $('retry').disabled = false; $('micLabel').textContent = '말하기 시작';
-  $('done').textContent = qi < qs.length - 1 ? '다음' : '다 말했어요';
+  $('done').textContent = '다음';
   $('status').textContent = '';
   render(); show('s-talk');
 }
@@ -448,6 +472,11 @@ function saveAnswer(skipped) {
     segments: finals.slice(), startMs: take.qStart, endMs: ms() });
 }
 function nextQuestion() {
+  if (qi === 0 && qs.length === 1) {
+    const first = answers.find(a => a.id === 'what');
+    qs = qs.concat(buildFollowUps(first ? first.text : ''));
+    if (whoSel.size && !qs.some(q => q.type === 'who')) answers.push({ id: 'who', q: '(처음 이야기에서 찾음)', who: [...whoSel], text: '', skipped: false, auto: true });
+  }
   qi++;
   if (qi < qs.length) showQuestion(); else showSummary();
 }
@@ -458,7 +487,7 @@ function showSummary() {
 $('whoNext').onclick = () => { answers.push({ id: 'who', q: qs[qi].text, who: [...whoSel], text: '', skipped: whoSel.size === 0 }); nextQuestion(); };
 $('whoSkip').onclick = () => { whoSel = new Set(); answers.push({ id: 'who', q: qs[qi].text, who: [], text: '', skipped: true }); nextQuestion(); };
 $('skip').onclick = async () => { if (listening) await stopListen(); saveAnswer(true); nextQuestion(); };
-$('sumBack').onclick = () => { take.attempts.push({ restartedAt: ms(), answers: answers.slice() }); qi = 0; answers = []; whoSel = new Set(); showQuestion(); };
+$('sumBack').onclick = () => { take.attempts.push({ restartedAt: ms(), answers: answers.slice() }); initQs(); showQuestion(); };
 $('sumOk').onclick = () => { if (cfg.support) { buildChecks(); show('s-check'); } else finish(); };
 const ms = () => Math.round(performance.now() - take.t0);
 function render() {
@@ -569,7 +598,7 @@ function buildChecks() {
 }
 $('backTalk').onclick = () => {
   take.attempts.push({ restartedAt: ms(), afterSelfCheck: checkAns, answers: answers.slice() });
-  checkAns = {}; qi = 0; answers = []; whoSel = new Set(); showQuestion();
+  checkAns = {}; initQs(); showQuestion();
 };
 $('saveBtn').onclick = finish;
 
@@ -577,7 +606,7 @@ async function finish() {
   $('saveBtn').disabled = true; $('sumOk').disabled = true;
   const blob = await stopAudio();
   const meta = { ...take, endedAt: new Date().toISOString(), durationMs: ms(),
-    mood, pin: myPin,
+    mood, pin: myPin, detected: take.detected || null,
     finalText: answers.filter(a => a.text).map(a => a.text).join(' / '),
     answers, others: (answers.find(a => a.id === 'who') || { who: [] }).who,
     segments: answers.flatMap(a => (a.segments || []).map(x => ({ ...x, q: a.id }))), retryCount: take.attempts.length, selfCheck: cfg.support ? checkAns : null,
@@ -590,9 +619,11 @@ async function finish() {
   call('saveTake', meta, b64)
     .then(() => { $('thanksMsg').textContent = '네 이야기 잘 들었어요. 오늘도 수고했어요.'; })
     .catch(() => { $('thanksMsg').textContent = '저장이 잘 안 됐어요. 선생님께 알려 주세요.'; })
-    .finally(() => setTimeout(reset, 4000));
+    .finally(() => resetLater(4000));
 }
-function reset() { myPin = ''; roster = []; me = null; mode = null; take = null; mediaRec = null; $('sumOk').disabled = false; show('s-no'); }
+let resetTimer = null;
+function resetLater(ms) { clearTimeout(resetTimer); resetTimer = setTimeout(() => { if (document.getElementById('s-thanks').classList.contains('on')) reset(); }, ms); }
+function reset() { clearTimeout(resetTimer); myPin = ''; roster = []; me = null; mode = null; take = null; mediaRec = null; $('sumOk').disabled = false; show('s-no'); }
 }
 </script>
 </body>
