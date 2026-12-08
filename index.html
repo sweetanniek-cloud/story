@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이런 일이 있었어요</title>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE 다정하고 느긋하게, 서두르지 않는 말투 / IDEA "이런 일이 있었어요" — 선생님께 건네는 일기장 한 쪽
    PICTURE 펼친 공책과 말풍선, 해가 비치는 작은 그림 / COLOUR 따뜻한 복숭아·아이보리 바탕, 갈색 잉크, 살구 버튼, 연두 포인트
    TYPE Gowun Dodum(제목·공책) + Noto Sans KR / LAYOUT 한 열, 한 화면에 한 가지 일 */
 :root{--bg:#fdf3e7;--bg2:#fbe8d6;--paper:#fffcf6;--ink:#4b3427;--soft:#9b8374;--line:#f1dfcb;--acc:#ef8a5b;--acc-d:#d8693b;--leaf:#6f9a6b;--card:#fff1df}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% -10%,#fffaf2 0,var(--bg) 55%,var(--bg2) 100%);color:var(--ink);font:18px/1.65 "Noto Sans KR",system-ui,sans-serif}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% -10%,#fffaf2 0,var(--bg) 55%,var(--bg2) 100%);color:var(--ink);font:400 19px/1.6 "Jua","Noto Sans KR",sans-serif}
 main{max-width:860px;margin:0 auto;padding:clamp(16px,3vw,34px)}
-h1{font:700 clamp(28px,4.4vw,38px)/1.25 "Gowun Dodum","Noto Sans KR",sans-serif;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
-.eyebrow{font:700 16px "Gowun Dodum","Noto Sans KR";color:var(--acc-d);margin:0 0 2px}
+h1{font:400 clamp(28px,4.4vw,38px)/1.25 "Jua","Gaegu",sans-serif;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.eyebrow{font:400 16px "Jua","Gaegu",sans-serif;color:var(--acc-d);margin:0 0 2px}
 .sub{color:var(--soft);margin:0 0 20px}
 .screen{display:none}.screen.on{display:block;animation:fade .35s ease}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -22,25 +22,69 @@ h1{font:700 clamp(28px,4.4vw,38px)/1.25 "Gowun Dodum","Noto Sans KR",sans-serif;
 .hero{display:flex;align-items:center;gap:18px;margin-bottom:18px}
 .hero svg{flex:none;width:clamp(96px,18vw,150px);height:auto}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:12px}
-.grid button{min-height:78px;font:700 27px "Gowun Dodum","Noto Sans KR";border-radius:24px;background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.grid button{min-height:78px;font:400 27px "Jua","Gaegu",sans-serif;border-radius:24px;background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
 .grid button:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
 .choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.choice button{min-height:150px;border-radius:28px;border:2px solid var(--line);background:var(--paper);color:var(--ink);text-align:left;padding:22px 24px;font:700 25px "Gowun Dodum","Noto Sans KR";box-shadow:0 6px 0 var(--line);display:flex;flex-direction:column;justify-content:flex-end}
+.choice button{min-height:150px;border-radius:28px;border:2px solid var(--line);background:var(--paper);color:var(--ink);text-align:left;padding:22px 24px;font:400 25px "Jua","Gaegu",sans-serif;box-shadow:0 6px 0 var(--line);display:flex;flex-direction:column;justify-content:flex-end}
 .choice button .ic{font-size:0;margin-bottom:auto}
-.choice small{display:block;font:400 16px "Noto Sans KR";color:var(--soft);margin-top:6px}
+.choice small{display:block;font:400 17px "Jua","Noto Sans KR",sans-serif;color:var(--soft);margin-top:6px}
 .choice button:active{transform:translateY(3px);box-shadow:0 3px 0 var(--line)}
 button{cursor:pointer;font-family:inherit}
+
+
+.pin-q{font-size:clamp(28px,4.6vw,40px);margin:4px 0 6px}
+.dots{display:flex;gap:18px;justify-content:center;margin:18px 0 6px}
+.dots i{width:26px;height:26px;border-radius:50%;border:3px solid #f2b896;background:#fff;transition:transform .15s,background .15s}
+.dots i.on{background:#f08a5d;border-color:#f08a5d;transform:scale(1.1)}
+.dots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.pin-msg{min-height:1.6em;text-align:center;font:400 20px "Jua","Noto Sans KR",sans-serif;color:#d0613a;margin:4px 0 10px}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:360px;margin:0 auto}
+.keypad button{font:400 32px "Jua","Gaegu",sans-serif;aspect-ratio:1.5;border:0;border-radius:24px;background:#fff;box-shadow:0 5px 0 #f3d4bd;color:var(--ink)}
+.keypad button:active{transform:translateY(3px);box-shadow:0 2px 0 #f3d4bd}
+.keypad .k-sub{font-size:20px;background:#fff6ee;color:var(--soft)}
+.faces{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:6px 0 22px}
+@media(max-width:620px){.faces{grid-template-columns:repeat(2,1fr)}}
+.face{background:#fff;border:3px solid #ffe3cf;border-radius:30px;padding:14px 8px 12px;box-shadow:0 6px 0 #ffe3cf;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s}
+.face svg{width:min(120px,80%);height:auto}
+.face span{font:400 24px "Jua","Gaegu",sans-serif;color:var(--ink)}
+.face:hover svg{transform:scale(1.06) rotate(-3deg);transition:transform .2s}
+.face:active{transform:translateY(4px);box-shadow:0 2px 0 #ffe3cf}
+.sorry-btn{display:block;margin:0 auto;background:#fff;border:2px dashed #e6c8aa;border-radius:999px;padding:12px 24px;font:400 20px "Jua","Gaegu",sans-serif;color:var(--soft)}
+.cute{display:flex;align-items:center;gap:6px;margin:0 0 22px}
+.mascot{flex:none;width:clamp(130px,24vw,200px);height:auto}
+.bob{animation:bob 2.6s ease-in-out infinite;transform-origin:100px 150px}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-1.5deg)}}
+.wave{animation:wave 1.4s ease-in-out infinite;transform-origin:154px 118px}
+@keyframes wave{50%{transform:rotate(-14deg)}}
+.blink{animation:blink 4s infinite;transform-origin:100px 88px}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.bubble{position:relative;flex:1;background:#fff;border:3px solid #ffd9bf;border-radius:32px;padding:18px 24px 20px;box-shadow:0 6px 0 #ffe7d4}
+.bubble:before{content:"";position:absolute;left:-16px;top:46%;border:12px solid transparent;border-right:16px solid #ffd9bf;border-left:0}
+.bubble:after{content:"";position:absolute;left:-10px;top:calc(46% + 3px);border:9px solid transparent;border-right:12px solid #fff;border-left:0}
+.big-q{font:400 clamp(32px,5.6vw,48px)/1.2 "Jua","Gaegu",sans-serif;color:#e0733f;margin:2px 0 8px}
+.cute-grid button{font-family:"Jua","Gowun Dodum",sans-serif;font-weight:400;font-size:30px;border-radius:50%;aspect-ratio:1;min-height:0;border:0}
+.cute-grid button:nth-child(5n+1){background:#ffe1d1;box-shadow:0 5px 0 #f7c3a8}
+.cute-grid button:nth-child(5n+2){background:#fff1c7;box-shadow:0 5px 0 #f1d98c}
+.cute-grid button:nth-child(5n+3){background:#dff2d8;box-shadow:0 5px 0 #b9dcae}
+.cute-grid button:nth-child(5n+4){background:#dcecff;box-shadow:0 5px 0 #b5cff2}
+.cute-grid button:nth-child(5n){background:#f1e2ff;box-shadow:0 5px 0 #d6bdf0}
+.cute-grid button:active{transform:translateY(3px) scale(.97);box-shadow:none}
+@media(max-width:560px){.cute{flex-direction:column}.bubble:before,.bubble:after{display:none}}
+@media(prefers-reduced-motion:reduce){.bob,.wave,.blink{animation:none}}
+
 button:focus-visible,textarea:focus-visible{outline:3px solid var(--leaf);outline-offset:3px}
 .cards{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.card{background:var(--card);border:2px dashed #f0c9a2;border-radius:999px;padding:5px 14px;font:700 17px "Gowun Dodum","Noto Sans KR";color:#8a4d2c}
+.card{background:var(--card);border:2px dashed #f0c9a2;border-radius:999px;padding:5px 14px;font:400 17px "Jua","Gaegu",sans-serif;color:#8a4d2c}
 .paper{position:relative;background:var(--paper);border-radius:26px;box-shadow:0 2px 0 var(--line),0 18px 36px -24px rgba(120,70,30,.45);padding:18px 24px 18px 46px;min-height:260px;
  background-image:linear-gradient(90deg,transparent 30px,#f6c9b0 30px 32px,transparent 32px),repeating-linear-gradient(transparent 0 43px,var(--line) 43px 45px);background-position:0 0,0 16px;
- font:25px/45px "Gowun Dodum","Noto Sans KR",sans-serif;user-select:none;white-space:pre-wrap;overflow-wrap:anywhere}
+ font:700 29px/45px "Gaegu","Noto Sans KR",sans-serif;user-select:none;white-space:pre-wrap;overflow-wrap:anywhere}
+.partial{min-height:1.6em;margin:6px 4px 0;color:var(--soft);font:400 20px "Jua","Noto Sans KR",sans-serif}
 .paper .part{color:var(--soft)}.paper .empty{color:var(--soft);font-size:21px}
 textarea.paper{width:100%;border:0;resize:vertical;user-select:text;color:var(--ink)}
 .note{font-size:15px;color:var(--soft);margin:10px 4px 18px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.big{font:700 19px "Noto Sans KR";border:0;border-radius:999px;min-height:60px;padding:0 28px}
+.big{font:400 20px "Jua","Noto Sans KR",sans-serif;border:0;border-radius:999px;min-height:60px;padding:0 28px}
 .mic{background:var(--acc);color:#fff;display:inline-flex;align-items:center;gap:10px;box-shadow:0 5px 0 var(--acc-d)}
 .mic.on{background:var(--acc-d);box-shadow:0 5px 0 #b9532a}
 .mic .dot{width:14px;height:14px;border-radius:50%;background:#fff}
@@ -53,15 +97,17 @@ textarea.paper{width:100%;border:0;resize:vertical;user-select:text;color:var(--
 .status{color:var(--soft);font-size:16px}
 .check{display:grid;gap:12px;margin:12px 0 20px}
 .q{background:var(--paper);border-radius:22px;padding:16px 18px;border:2px solid var(--line)}
-.q p{margin:0 0 10px;font:700 21px "Gowun Dodum","Noto Sans KR"}
-.q .row button{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--line);background:#fff;font:700 17px "Noto Sans KR";color:var(--ink)}
+.q p{margin:0 0 10px;font:400 21px "Jua","Gaegu",sans-serif}
+.q .row button{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--line);background:#fff;font:400 18px "Jua","Noto Sans KR",sans-serif;color:var(--ink)}
 .q .row button.sel{background:var(--leaf);color:#fff;border-color:var(--leaf)}
 .thanks{text-align:center;padding:50px 10px}
 .thanks svg{width:130px;height:auto;margin-bottom:10px}
-.thanks .big-emo{font:700 40px "Gowun Dodum"}
+.thanks .big-emo{font:400 40px "Jua","Gaegu",sans-serif}
 .warn{background:#fff6dc;color:#6b4a12;border:1px solid #f3dba0;border-radius:16px;padding:12px 16px;margin-bottom:16px;display:none;font-size:15px}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px}
 .who{font-size:15px;color:var(--soft);margin:0 0 14px}
+.grid button.sel{background:var(--leaf);color:#fff;border-color:var(--leaf);box-shadow:0 4px 0 #557d52}
+.sumq{font:400 17px "Jua","Noto Sans KR",sans-serif;color:var(--soft);margin:0 0 4px}.suma{font:700 25px/1.5 "Gaegu","Noto Sans KR",sans-serif;margin:0}
 </style>
 </head>
 <body>
@@ -70,21 +116,60 @@ textarea.paper{width:100%;border:0;resize:vertical;user-select:text;color:var(--
 
   <!-- 1. 번호 고르기 -->
   <section class="screen on" id="s-no">
-    <div class="hero"><svg viewBox="0 0 160 130" aria-hidden="true"><circle cx="128" cy="26" r="16" fill="#f8c77a"/><g stroke="#f8c77a" stroke-width="4" stroke-linecap="round"><path d="M128 2v6M150 26h-6M144 10l-4 4M112 10l4 4"/></g>
-<path d="M14 58c0-8 6-12 14-12h40c6 0 10 4 12 8 2-4 6-8 12-8h40c8 0 14 4 14 12v54c0 4-3 6-7 6H86c-3 0-6 2-6 4-0-2-3-4-6-4H21c-4 0-7-2-7-6z" fill="#fffcf6" stroke="#e6c8aa" stroke-width="3"/>
-<path d="M80 54v66" stroke="#e6c8aa" stroke-width="3"/><g stroke="#f1dfcb" stroke-width="3" stroke-linecap="round"><path d="M28 70h38M28 84h38M28 98h30M94 70h38M94 84h30"/></g>
-<path d="M96 92c0-8 7-13 18-13s18 5 18 13-7 13-18 13l-8 6 1-7c-7-2-11-6-11-12z" fill="#ef8a5b"/><circle cx="106" cy="92" r="2.5" fill="#fff"/><circle cx="114" cy="92" r="2.5" fill="#fff"/><circle cx="122" cy="92" r="2.5" fill="#fff"/></svg><div><h1>이런 일이 있었어요</h1><p class="sub" style="margin:0">오늘은 어떤 일이 있었나요? 먼저 내 번호를 눌러 주세요.</p></div></div>
-    <div class="grid" id="nos"></div>
+    <div class="cute">
+      <svg class="mascot" viewBox="0 0 200 170" aria-hidden="true">
+        <ellipse cx="100" cy="160" rx="56" ry="7" fill="#f3d9c1"/>
+        <g class="bob">
+          <path d="M52 60 40 30 70 46z" fill="#ffb98a"/><path d="M148 60 160 30 130 46z" fill="#ffb98a"/>
+          <path d="M55 52 47 36 64 45z" fill="#ffd9bf"/><path d="M145 52 153 36 136 45z" fill="#ffd9bf"/>
+          <ellipse cx="100" cy="98" rx="62" ry="58" fill="#ffc69c"/>
+          <ellipse cx="100" cy="112" rx="40" ry="34" fill="#fff3e6"/>
+          <g class="blink"><ellipse cx="78" cy="88" rx="7" ry="8.5" fill="#4b3427"/><ellipse cx="122" cy="88" rx="7" ry="8.5" fill="#4b3427"/>
+          <circle cx="80.5" cy="85" r="2.4" fill="#fff"/><circle cx="124.5" cy="85" r="2.4" fill="#fff"/></g>
+          <ellipse cx="64" cy="104" rx="9" ry="5.5" fill="#ff9a8a" opacity=".55"/><ellipse cx="136" cy="104" rx="9" ry="5.5" fill="#ff9a8a" opacity=".55"/>
+          <path d="M94 101q6 5 12 0" stroke="#4b3427" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M100 99v-3" stroke="#4b3427" stroke-width="3" stroke-linecap="round"/>
+          <path d="M46 120q-14 2-12 14" stroke="#ffc69c" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M154 118q16-8 18-24" stroke="#ffc69c" stroke-width="12" fill="none" stroke-linecap="round" class="wave"/>
+        </g>
+        <g fill="#ffd36e"><path d="M22 52l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><path d="M178 112l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>
+      </svg>
+      <div class="bubble">
+        <p class="eyebrow">이런 일이 있었어요</p>
+        <h1 class="big-q">오늘 학교에서<br>무슨 일 있었어?</h1>
+        <p class="sub" style="margin:0">말로 해도 좋고, 글로 써도 좋아. 먼저 내 번호를 눌러 줘!</p>
+      </div>
+    </div>
+    <div class="grid cute-grid" id="nos"></div>
+  </section>
+
+  <!-- 1-1. 비밀번호 -->
+  <section class="screen" id="s-pin">
+    <div class="top"><p class="eyebrow" id="pinWho"></p><button class="link" id="pinBack">번호 다시 고르기</button></div>
+    <h1 class="big-q pin-q" id="pinQ">비밀번호를 눌러 줘</h1>
+    <p class="sub" id="pinSub"></p>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <p class="pin-msg" id="pinMsg" aria-live="polite"></p>
+    <div class="keypad" id="keypad">
+      <button>1</button><button>2</button><button>3</button>
+      <button>4</button><button>5</button><button>6</button>
+      <button>7</button><button>8</button><button>9</button>
+      <button class="k-sub" data-k="clear">지우기</button><button>0</button><button class="k-sub" data-k="back">←</button>
+    </div>
+    <button class="link" id="pinForgot" style="display:block;margin:14px auto 0">비밀번호를 잊어버렸어요</button>
   </section>
 
   <!-- 2. 활동 고르기 -->
   <section class="screen" id="s-mode">
-    <div class="top"><h1>어떤 일을 들려줄까요?</h1><button class="link" data-go="s-no">번호 다시 고르기</button></div>
+    <div class="top"><h1 class="big-q" style="font-size:clamp(28px,4.6vw,40px)">오늘 내 마음은 어떤 표정이야?</h1><button class="link" data-go="s-no">번호 다시 고르기</button></div>
     <p class="who" id="who1"></p>
-    <div class="choice">
-      <button data-mode="경험 이야기">이런 일이 있었어요<small>재미있었던 일, 기억에 남는 일을 들려줘요</small></button>
-      <button data-mode="속상한 일">속상한 일이 있었어요<small>마음이 상했던 일을 천천히 들려줘요</small></button>
+    <div class="faces">
+      <button class="face" data-mode="경험 이야기" data-mood="기쁨"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="44" fill="#ffe08a"/><path d="M28 48q7-9 14 0M58 48q7-9 14 0" stroke="#4b3427" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="27" cy="62" rx="7" ry="4.5" fill="#ff8f6b" opacity=".6"/><ellipse cx="73" cy="62" rx="7" ry="4.5" fill="#ff8f6b" opacity=".6"/><path d="M36 63q14 16 28 0z" fill="#e0603a"/></svg><span>기뻐요</span></button>
+      <button class="face" data-mode="경험 이야기" data-mood="보통"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="44" fill="#d9efcf"/><ellipse cx="35" cy="47" rx="5" ry="6" fill="#4b3427"/><ellipse cx="65" cy="47" rx="5" ry="6" fill="#4b3427"/><circle cx="36.5" cy="45" r="1.8" fill="#fff"/><circle cx="66.5" cy="45" r="1.8" fill="#fff"/><ellipse cx="27" cy="62" rx="7" ry="4.5" fill="#ff9a8a" opacity=".6"/><ellipse cx="73" cy="62" rx="7" ry="4.5" fill="#ff9a8a" opacity=".6"/><path d="M39 68h22" stroke="#4b3427" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg><span>그냥 그래요</span></button>
+      <button class="face" data-mode="속상한 일" data-mood="슬픔"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="44" fill="#cfe3fb"/><path d="M27 37l12-4M73 37l-12-4" stroke="#4b3427" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="35" cy="47" rx="5" ry="6" fill="#4b3427"/><ellipse cx="65" cy="47" rx="5" ry="6" fill="#4b3427"/><circle cx="36.5" cy="45" r="1.8" fill="#fff"/><circle cx="66.5" cy="45" r="1.8" fill="#fff"/><path d="M70 56q-3 8 0 10q3-2 0-10z" fill="#7fb6ef"/><ellipse cx="27" cy="62" rx="7" ry="4.5" fill="#ff9a8a" opacity=".6"/><ellipse cx="73" cy="62" rx="7" ry="4.5" fill="#ff9a8a" opacity=".6"/><path d="M38 72q12-10 24 0" stroke="#4b3427" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg><span>슬퍼요</span></button>
+      <button class="face" data-mode="속상한 일" data-mood="화남"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="44" fill="#ffc2b0"/><path d="M27 33l14 7M73 33l-14 7" stroke="#4b3427" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="35" cy="47" rx="5" ry="6" fill="#4b3427"/><ellipse cx="65" cy="47" rx="5" ry="6" fill="#4b3427"/><circle cx="36.5" cy="45" r="1.8" fill="#fff"/><circle cx="66.5" cy="45" r="1.8" fill="#fff"/><ellipse cx="27" cy="62" rx="7" ry="4.5" fill="#ff6b5b" opacity=".6"/><ellipse cx="73" cy="62" rx="7" ry="4.5" fill="#ff6b5b" opacity=".6"/><path d="M39 72q11-8 22 0" stroke="#4b3427" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg><span>화나요</span></button>
     </div>
+    <button class="sorry-btn" data-mode="잘못 인정" data-mood="">내가 잘못한 일을 말하고 싶어요</button>
   </section>
 
   <!-- 3. 마음 확인 (속상한 일) -->
@@ -102,18 +187,44 @@ textarea.paper{width:100%;border:0;resize:vertical;user-select:text;color:var(--
     <p class="eyebrow">이런 일이 있었어요</p><div class="top"><h1 id="prompt"></h1></div>
     <p class="who" id="who2"></p>
     <div class="cards" id="cards" hidden></div>
-    <div class="paper" id="paper" aria-live="polite"></div>
-    <textarea class="paper" id="typed" rows="6" hidden placeholder="여기에 써 주세요."></textarea>
-    <p class="note" id="talkNote">천천히 말해도 괜찮아요. 컴퓨터가 잘못 알아들어 글자가 틀려도 괜찮아요. 처음부터 다시 하고 싶으면 "다시 말하기"를 눌러요.</p>
+    <textarea class="paper" id="typed" rows="5" placeholder="마이크를 누르고 말하거나, 여기에 직접 써도 돼요."></textarea>
+    <p class="partial" id="paper" aria-live="polite"></p>
+    <p class="note" id="talkNote">말로 해도 되고 글로 써도 돼요. 컴퓨터가 잘못 알아들은 글자는 직접 고쳐도 괜찮아요.</p>
     <div class="row">
       <button class="big mic" id="mic"><span class="dot"></span><span id="micLabel">말하기 시작</span></button>
-      <button class="big line" id="retry" disabled>다시 말하기</button>
+      <button class="big line" id="retry">지우고 다시</button>
       <button class="big go" id="done" disabled>다 말했어요</button>
       <span class="status" id="status"></span>
     </div>
     <div class="row" style="margin-top:10px">
-      <button class="link" id="toType" hidden>말로 하기 어려우면 글로 쓸래요</button>
+      <button class="link" id="toType" hidden>글로 쓸래요</button>
+      <button class="link" id="skip">잘 모르겠어요</button>
       <button class="link" id="cancel">그만하기</button>
+    </div>
+  </section>
+
+  <!-- 4-1. 누구와 (번호 고르기) -->
+  <section class="screen" id="s-who">
+    <p class="eyebrow">이런 일이 있었어요</p>
+    <h1 id="whoQ">누구와 있었던 일이야?</h1>
+    <p class="who" id="whoProg"></p>
+    <p class="sub">친구 번호를 눌러 주세요. 여러 명이면 모두 눌러요.</p>
+    <div class="grid" id="whoGrid"></div>
+    <div class="row" style="margin-top:18px">
+      <button class="big go" id="whoNext">다음</button>
+      <button class="link" id="whoSkip">잘 모르겠어요</button>
+    </div>
+  </section>
+
+  <!-- 4-2. 내 이야기 모아 보기 -->
+  <section class="screen" id="s-sum">
+    <p class="eyebrow">이런 일이 있었어요</p>
+    <h1>내 이야기를 모아 봤어요</h1>
+    <p class="sub">다시 읽어 보고, 괜찮으면 "다 됐어요"를 눌러요.</p>
+    <div class="check" id="sumList"></div>
+    <div class="row">
+      <button class="big line" id="sumBack">처음부터 다시</button>
+      <button class="big go" id="sumOk">다 됐어요</button>
     </div>
   </section>
 
@@ -146,7 +257,8 @@ const IS_ANDROID = /Android/i.test(navigator.userAgent);
 const API_URL = 'https://script.google.com/macros/s/AKfycbzokIwsTKBg8NAZ3GELi_KUjRXlW6_FZkWjRH877dcVdwYI6ff8pfDoJI-4xlIq3XapaA/exec';
 /* ▲ */
 const GS = typeof google !== 'undefined' && google.script && google.script.run;
-const ACTIONS = { getStudentConfig: () => ({ action: 'config' }), saveTake: (meta, audio) => ({ action: 'save', meta, audio }) };
+const ACTIONS = { getStudentConfig: () => ({ action: 'config' }), saveTake: (meta, audio) => ({ action: 'save', meta, audio }),
+  studentLogin: (code, pin) => ({ action: 'login', code, pin }), studentSetPin: (code, pin) => ({ action: 'setPin', code, pin }) };
 const call = (fn, ...args) => new Promise((res, rej) => {
   if (API_URL) {
     return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(ACTIONS[fn](...args)) })
@@ -158,24 +270,61 @@ const call = (fn, ...args) => new Promise((res, rej) => {
 const mock = {
   getStudentConfig() {
     const phase = new URLSearchParams(location.search).get('phase') || (location.hash === '#basic' ? '기초' : '중재');
-    return { phase, support: phase === '중재', students: Array.from({length: 20}, (_, i) => ({ no: i + 1, code: 'S' + String(i + 1).padStart(2, '0') })) };
+    return { phase, support: phase === '중재', students: [1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21].map(n => ({ no: n, code: 'S' + String(n).padStart(2, '0') })) };
   },
+  studentLogin(code, pin) { const p = JSON.parse(localStorage.getItem('mockPins') || '{}'); if (!p[code]) return { status: 'new' }; if (!pin) return { status: 'enter' }; return { status: p[code] === pin ? 'ok' : 'wrong' }; },
+  studentSetPin(code, pin) { const p = JSON.parse(localStorage.getItem('mockPins') || '{}'); if (p[code]) return { status: 'exists' }; p[code] = pin; localStorage.setItem('mockPins', JSON.stringify(p)); return { status: 'ok' }; },
   saveTake(meta) { try { const a = JSON.parse(localStorage.getItem('mockTakes') || '[]'); a.push(meta); localStorage.setItem('mockTakes', JSON.stringify(a)); } catch (_) {} return { saved: true }; }
 };
 
 const CARDS = {
   '경험 이야기': ['언제', '어디서', '누가', '무슨 일이 (순서대로)', '내 느낌', '어떻게 끝났어'],
-  '속상한 일': ['언제', '어디서', '누가', '무슨 일이 (순서대로)', '내 느낌', '바라는 것']
+  '속상한 일': ['언제', '어디서', '누가', '무슨 일이 (순서대로)', '내 느낌', '바라는 것'],
+  '잘못 인정': ['언제', '어디서', '누구에게', '무슨 일이 (순서대로)', '친구 마음', '다음에는']
+};
+const QUESTIONS = {
+  '경험 이야기': [
+    { id: 'what', text: '어떤 일이 있었는지 들려줄래?' },
+    { id: 'when', text: '언제 있었던 일이야?' },
+    { id: 'where', text: '어디에서 있었던 일이야?' },
+    { id: 'who', text: '누구와 있었던 일이야?', type: 'who' },
+    { id: 'end', text: '그 일은 어떻게 끝났어?' },
+    { id: 'feel', text: '그때 기분이 어땠어?' }
+  ],
+  '속상한 일': [
+    { id: 'what', text: '어떤 일이 있었는지 천천히 들려줄래?' },
+    { id: 'whenwhere', text: '언제, 어디에서 있었던 일이야?' },
+    { id: 'who', text: '누구와 있었던 일이야?', type: 'who' },
+    { id: 'before', text: '그 일이 있기 전에는 무슨 일이 있었어?' },
+    { id: 'said', text: '그때 친구는 뭐라고 말했어? 너는 뭐라고 했어?' },
+    { id: 'stop', text: '친구에게 "하지 마"라고 말했어? 친구는 어떻게 했어?' },
+    { id: 'intent', text: '친구가 일부러 그랬을까, 실수였을까? 왜 그렇게 생각해?' },
+    { id: 'sorry', text: '사과를 주고받았어? 어떤 말로 했어?' },
+    { id: 'feel', text: '그때 기분은 어땠어?' },
+    { id: 'want', text: '어떻게 되면 좋겠어?' }
+  ],
+  '잘못 인정': [
+    { id: 'what', text: '어떤 일이 있었는지 들려줄래?' },
+    { id: 'whenwhere', text: '언제, 어디에서 있었던 일이야?' },
+    { id: 'who', text: '누구에게 한 일이야?', type: 'who' },
+    { id: 'before', text: '그 일이 있기 전에는 무슨 일이 있었어?' },
+    { id: 'why', text: '그때 왜 그렇게 했어?' },
+    { id: 'other', text: '그때 친구 마음은 어땠을까?' },
+    { id: 'sorry', text: '어떤 말로 사과했어? 친구는 뭐라고 했어?' },
+    { id: 'next', text: '다음에 비슷한 일이 생기면 어떻게 말할 수 있을까?' }
+  ]
 };
 const PROMPTS = {
+  '잘못 인정': '어떤 일이 있었는지 들려줄래?',
   '경험 이야기': '어떤 일이 있었는지 들려줄래?',
   '속상한 일': '어떤 일이 있었는지 천천히 들려줄래? 끝까지 들을게.'
 };
 const CHECKS = ['한 가지 일만 이야기했나요?', '언제, 어디서, 누가를 말했나요?', '일어난 순서대로 말했나요?', '처음 듣는 친구도 알 수 있게 말했나요?'];
 
-let cfg = null, me = null, mode = null, take = null;
+let cfg = null, me = null, mode = null, take = null, mood = '';
 let rec = null, recActive = false, listening = false, finals = [], partial = '', mediaRec = null, chunks = [], stream = null, typing = false;
-let checkAns = {};
+let checkAns = {}; let qs = [], qi = 0, answers = [], whoSel = new Set(); let usedVoice = false, usedTyped = false;
+const appendTyped = t => { const el = document.getElementById('typed'); el.value = (el.value.trim() ? el.value.trim() + ' ' : '') + t; };
 
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); window.scrollTo(0, 0); }
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
@@ -185,17 +334,74 @@ call('getStudentConfig').then(c => {
   $('nos').innerHTML = c.students.map(s => `<button data-no="${s.no}">${s.no}</button>`).join('');
   $('nos').querySelectorAll('button').forEach(b => b.onclick = () => {
     me = c.students.find(s => s.no === Number(b.dataset.no));
-    $('who1').textContent = me.no + '번 친구, 반가워요. 와 줘서 고마워요.';
-    show('s-mode');
+    startPin();
   });
 }).catch(e => { $('nos').style.display = 'block'; $('nos').textContent = '불러오지 못했어요: ' + e.message; });
-if (!GS && !API_URL) { $('warn').textContent = '미리보기 화면이에요. 여기서는 마이크가 막혀 있으니 "글로 쓸래요"를 눌러 시험해 보세요. 기록은 저장되지 않아요.'; $('warn').style.display = 'block'; }
+if (!GS && !API_URL) { $('warn').textContent = '미리보기 화면이에요. 여기서는 마이크가 막혀 있으니 글로 써서 시험해 보세요. 기록은 저장되지 않아요.'; $('warn').style.display = 'block'; }
 else if (/; wv\)|KAKAOTALK|NAVER|Instagram|FBAN|Line\//i.test(navigator.userAgent)) { $('warn').textContent = '앱 안에서 열린 화면이라 말이 글자로 바뀌지 않아요. 오른쪽 위 메뉴에서 "다른 브라우저로 열기" → 크롬을 눌러 주세요.'; $('warn').style.display = 'block'; }
 else if (!SR) $('warn').style.display = 'block';
 
+
+/* ---------- 비밀번호 ---------- */
+let pinMode = 'enter', pinBuf = '', pinFirst = '', myPin = '', pinBusy = false;
+function drawDots() { $('dots').querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i < pinBuf.length)); }
+function pinScreen(m, msg) {
+  pinMode = m; pinBuf = ''; drawDots(); $('pinMsg').textContent = msg || '';
+  $('pinWho').textContent = me.no + '번 친구';
+  const t = { new: ['처음 왔구나! 비밀번호를 만들어 줘', '나만 아는 숫자 4개를 눌러 줘. 친구에게는 알려 주지 마.'],
+              confirm: ['한 번 더 눌러 줘', '방금 만든 숫자 4개를 다시 눌러 줘.'],
+              enter: ['비밀번호를 눌러 줘', '내가 만든 숫자 4개를 눌러 줘.'],
+              locked: ['잠깐 쉬어 갈까?', '비밀번호가 여러 번 틀렸어요. 선생님께 말해 줘.'] }[m];
+  $('pinQ').textContent = t[0]; $('pinSub').textContent = t[1];
+  $('keypad').style.opacity = m === 'locked' ? .35 : 1; $('pinForgot').hidden = m === 'new' || m === 'confirm';
+  show('s-pin');
+}
+function startPin() {
+  myPin = ''; $('pinWho').textContent = me.no + '번 친구'; $('pinQ').textContent = '잠깐만 기다려 줘…'; $('pinSub').textContent = ''; $('pinMsg').textContent = '';
+  pinBuf = ''; drawDots(); show('s-pin'); pinBusy = true;
+  call('studentLogin', me.code, '').then(r => { pinBusy = false; pinScreen(r.status === 'new' ? 'new' : r.status === 'locked' ? 'locked' : 'enter'); })
+    .catch(e => { pinBusy = false; $('pinQ').textContent = '연결이 안 돼요'; $('pinSub').textContent = e.message; });
+}
+function wrongPin(msg) { $('dots').classList.remove('shake'); void $('dots').offsetWidth; $('dots').classList.add('shake'); pinBuf = ''; drawDots(); $('pinMsg').textContent = msg; }
+function pinDone() {
+  myPin = pinBuf;
+  $('who1').textContent = me.no + '번 친구, 반가워! 지금 마음과 가장 비슷한 표정을 눌러 줘.';
+  show('s-mode');
+}
+function pinFull() {
+  if (pinMode === 'new') { pinFirst = pinBuf; pinScreen('confirm'); return; }
+  if (pinMode === 'confirm') {
+    if (pinBuf !== pinFirst) { pinScreen('new', '두 번 누른 숫자가 달라요. 처음부터 다시 만들어 볼까?'); return; }
+    pinBusy = true; const p = pinBuf;
+    call('studentSetPin', me.code, p).then(r => { pinBusy = false;
+      if (r.status === 'ok') { pinBuf = p; pinDone(); } else pinScreen('enter', '이미 비밀번호가 있어요. 내 비밀번호를 눌러 줘.');
+    }).catch(e => { pinBusy = false; wrongPin(e.message); });
+    return;
+  }
+  if (pinMode === 'enter') {
+    pinBusy = true; const p = pinBuf;
+    call('studentLogin', me.code, p).then(r => { pinBusy = false;
+      if (r.status === 'ok') { pinBuf = p; pinDone(); }
+      else if (r.status === 'locked') pinScreen('locked');
+      else if (r.status === 'new') pinScreen('new');
+      else wrongPin('앗, 다른 숫자예요. 다시 눌러 볼래?');
+    }).catch(e => { pinBusy = false; wrongPin(e.message); });
+  }
+}
+$('keypad').querySelectorAll('button').forEach(b => b.onclick = () => {
+  if (pinBusy || pinMode === 'locked') return;
+  const k = b.dataset.k;
+  if (k === 'clear') pinBuf = ''; else if (k === 'back') pinBuf = pinBuf.slice(0, -1);
+  else if (pinBuf.length < 4) pinBuf += b.textContent;
+  $('pinMsg').textContent = ''; drawDots();
+  if (pinBuf.length === 4) setTimeout(pinFull, 150);
+});
+$('pinBack').onclick = () => { me = null; myPin = ''; show('s-no'); };
+$('pinForgot').onclick = () => { $('pinMsg').textContent = '괜찮아! 선생님께 말하면 다시 만들 수 있어.'; };
+
 document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
-  mode = b.dataset.mode;
-  if (mode === '속상한 일') show('s-calm'); else startTalk();
+  mode = b.dataset.mode; mood = b.dataset.mood || '';
+  startTalk();
 });
 $('calmYes').onclick = () => startTalk();
 $('calmNo').onclick = () => { $('thanksMsg').textContent = '괜찮아요. 조금 쉬었다가 다시 와도 되고, 선생님께 바로 말해도 돼요. 언제든 여기 있을게요.'; show('s-thanks'); setTimeout(reset, 6000); };
@@ -203,23 +409,54 @@ $('calmNo').onclick = () => { $('thanksMsg').textContent = '괜찮아요. 조금
 function startTalk() {
   take = { id: me.code + '_' + new Date().toISOString().replace(/[:.]/g, '-'), student: me.code, mode, phase: cfg.phase, support: cfg.support,
            prompt: PROMPTS[mode], startedAt: new Date().toISOString(), t0: performance.now(), attempts: [], events: [],
-           device: navigator.userAgent.slice(0, 120), inputMode: '음성' };
-  finals = []; partial = ''; typing = false; checkAns = {};
-  $('prompt').textContent = PROMPTS[mode];
-  $('who2').textContent = me.no + '번 · ' + (mode === '속상한 일' ? '속상한 일이 있었어요' : '이런 일이 있었어요');
+           device: navigator.userAgent.slice(0, 120), inputMode: '음성', mood };
+  typing = !SR; checkAns = {}; qs = QUESTIONS[mode].map(q => ({ ...q })); qi = 0;
+  const first = { '기쁨': '어떤 기쁜 일이 있었어? 들려줄래?', '보통': '오늘 학교에서 어떤 일이 있었어?', '슬픔': '어떤 슬픈 일이 있었는지 천천히 들려줄래?', '화남': '어떤 일 때문에 화가 났는지 천천히 들려줄래?' }[mood]; if (first) qs[0].text = first; answers = []; whoSel = new Set();
   $('cards').hidden = !cfg.support;
   $('cards').innerHTML = CARDS[mode].map(t => `<span class="card">${esc(t)}</span>`).join('');
-  $('toType').hidden = !(mode === '속상한 일' || !GS);
-  $('paper').hidden = false; $('typed').hidden = true; $('typed').value = '';
-  $('mic').hidden = false; $('retry').hidden = false; $('talkNote').hidden = false;
-  $('micLabel').textContent = '말하기 시작'; $('retry').disabled = true; $('done').disabled = true; $('status').textContent = '';
-  if (!SR) switchToTyping();
+  showQuestion();
+}
+function progText() { return me.no + '번 · ' + ({ '속상한 일': '속상한 일이 있었어요', '잘못 인정': '내가 잘못한 일이 있어요' }[mode] || '이런 일이 있었어요') + ' · ' + (qi + 1) + ' / ' + qs.length; }
+function showQuestion() {
+  const q = qs[qi];
+  if (q.type === 'who') {
+    $('whoQ').textContent = q.text; $('whoProg').textContent = progText();
+    $('whoGrid').innerHTML = cfg.students.filter(x => x.no !== me.no).map(x => `<button data-code="${esc(x.code)}" class="${whoSel.has(x.code) ? 'sel' : ''}">${x.no}</button>`).join('');
+    $('whoGrid').querySelectorAll('button').forEach(b => b.onclick = () => { const c = b.dataset.code; whoSel.has(c) ? whoSel.delete(c) : whoSel.add(c); b.classList.toggle('sel'); });
+    show('s-who'); return;
+  }
+  finals = []; partial = ''; take.qStart = ms();
+  $('prompt').textContent = q.text; $('who2').textContent = progText();
+  $('typed').value = ''; usedVoice = false; usedTyped = false;
+  $('mic').hidden = !SR; $('retry').hidden = false; $('toType').hidden = true; $('talkNote').hidden = qi > 0;
+  $('done').disabled = false; $('retry').disabled = false; $('micLabel').textContent = '말하기 시작';
+  $('done').textContent = qi < qs.length - 1 ? '다음' : '다 말했어요';
+  $('status').textContent = '';
   render(); show('s-talk');
 }
+$('typed').addEventListener('input', e => { if (e.inputType !== undefined) usedTyped = true; });
+function saveAnswer(skipped) {
+  const q = qs[qi];
+  const text = skipped ? '' : $('typed').value.trim();
+  answers.push({ id: q.id, q: q.text, text, skipped: !!skipped || (!text && q.type !== 'who'), input: usedVoice && usedTyped ? '혼합' : usedVoice ? '음성' : (text ? '글' : ''), voiceText: finals.map(f => f.text).join(' '),
+    segments: finals.slice(), startMs: take.qStart, endMs: ms() });
+}
+function nextQuestion() {
+  qi++;
+  if (qi < qs.length) showQuestion(); else showSummary();
+}
+function showSummary() {
+  $('sumList').innerHTML = answers.map(a => `<div class="q"><p class="sumq">${esc(a.q)}</p><p class="suma">${a.id === 'who' ? esc(a.who.length ? a.who.map(c => (cfg.students.find(x => x.code === c) || {}).no + '번').join(', ') : '잘 모르겠어요') : esc(a.text || '잘 모르겠어요')}</p></div>`).join('');
+  show('s-sum');
+}
+$('whoNext').onclick = () => { answers.push({ id: 'who', q: qs[qi].text, who: [...whoSel], text: '', skipped: whoSel.size === 0 }); nextQuestion(); };
+$('whoSkip').onclick = () => { whoSel = new Set(); answers.push({ id: 'who', q: qs[qi].text, who: [], text: '', skipped: true }); nextQuestion(); };
+$('skip').onclick = async () => { if (listening) await stopListen(); saveAnswer(true); nextQuestion(); };
+$('sumBack').onclick = () => { take.attempts.push({ restartedAt: ms(), answers: answers.slice() }); qi = 0; answers = []; whoSel = new Set(); showQuestion(); };
+$('sumOk').onclick = () => { if (cfg.support) { buildChecks(); show('s-check'); } else finish(); };
 const ms = () => Math.round(performance.now() - take.t0);
 function render() {
-  if (!finals.length && !partial) { $('paper').innerHTML = `<span class="empty">${listening ? '잘 듣고 있어요. 천천히 말해 보세요.' : '마이크 버튼을 누르고 말하면, 여기에 내 말이 글자로 써져요.'}</span>`; return; }
-  $('paper').innerHTML = esc(finals.map(f => f.text).join(' ')) + (partial ? ' <span class="part">' + esc(partial) + '</span>' : '');
+  $('paper').textContent = partial ? '… ' + partial : (listening ? '잘 듣고 있어요. 천천히 말해 보세요.' : '');
 }
 
 async function startAudio() {
@@ -243,7 +480,7 @@ function startRec() {
     let inter = '';
     for (let i = e.resultIndex; i < e.results.length; i++) {
       const r = e.results[i], t = r[0].transcript.trim();
-      if (r.isFinal && t) { if (take.firstSpeechMs == null) take.firstSpeechMs = ms(); finals.push({ text: t, t: ms(), conf: +(r[0].confidence || 0).toFixed(2) }); }
+      if (r.isFinal && t) { if (take.firstSpeechMs == null) take.firstSpeechMs = ms(); finals.push({ text: t, t: ms(), conf: +(r[0].confidence || 0).toFixed(2) }); appendTyped(t); usedVoice = true; }
       else inter += t + ' ';
     }
     partial = inter.trim(); render();
@@ -281,7 +518,7 @@ function stopListen() {
   // PC·크롬북: 바로 멈춤 명령을 보내면 마지막 문장이 이어서 도착함
   return new Promise(resolve => {
     const done = () => {
-      if (partial) { finals.push({ text: partial, t: ms(), conf: null, interim: true }); partial = ''; }
+      if (partial) { finals.push({ text: partial, t: ms(), conf: null, interim: true }); appendTyped(partial); usedVoice = true; partial = ''; }
       $('status').textContent = ''; render(); resolve();
     };
     if (!rec || !recActive) return done();
@@ -295,13 +532,13 @@ function stopListen() {
 }
 $('mic').onclick = () => listening ? stopListen() : startListen();
 $('retry').onclick = () => {
-  take.attempts.push({ text: finals.map(f => f.text).join(' '), discardedAt: ms() });
-  finals = []; partial = ''; render(); $('status').textContent = '괜찮아요, 처음부터 다시 말해 봐요';
-};
+  take.attempts.push({ q: qs[qi] && qs[qi].id, text: $('typed').value, discardedAt: ms() });
+  $('typed').value = ''; finals = []; partial = ''; render(); $('status').textContent = '괜찮아요, 처음부터 다시 해 봐요';
+}
 
 function switchToTyping() {
   if (listening) { listening = false; if (rec) { rec.onend = null; try { rec.abort(); } catch (_) {} } }
-  typing = true; take.inputMode = '글';
+  typing = true; take.inputMode = '글'; $('typed').value = finals.map(f => f.text).join(' ');
   $('paper').hidden = true; $('typed').hidden = false; $('mic').hidden = true; $('retry').hidden = true;
   $('talkNote').hidden = true; $('toType').hidden = true; $('done').disabled = false; $('typed').focus();
 }
@@ -311,8 +548,8 @@ $('cancel').onclick = async () => { if (listening) await stopListen(); await sto
 $('done').onclick = async () => {
   $('done').disabled = true; $('mic').disabled = true; $('retry').disabled = true;
   if (listening) await stopListen();
-  $('done').disabled = false; $('mic').disabled = false; $('retry').disabled = false;
-  if (cfg.support) { buildChecks(); show('s-check'); } else finish();
+  $('mic').disabled = false; $('retry').disabled = false;
+  saveAnswer(false); nextQuestion();
 };
 function buildChecks() {
   $('checks').innerHTML = CHECKS.map((q, i) => `<div class="q"><p>${esc(q)}</p><div class="row">
@@ -325,17 +562,20 @@ function buildChecks() {
   $('saveBtn').disabled = true;
 }
 $('backTalk').onclick = () => {
-  take.attempts.push({ text: typing ? $('typed').value : finals.map(f => f.text).join(' '), discardedAt: ms(), afterSelfCheck: checkAns });
-  checkAns = {}; finals = []; partial = ''; render(); show('s-talk');
+  take.attempts.push({ restartedAt: ms(), afterSelfCheck: checkAns, answers: answers.slice() });
+  checkAns = {}; qi = 0; answers = []; whoSel = new Set(); showQuestion();
 };
 $('saveBtn').onclick = finish;
 
 async function finish() {
-  $('saveBtn').disabled = true; $('done').disabled = true;
+  $('saveBtn').disabled = true; $('sumOk').disabled = true;
   const blob = await stopAudio();
   const meta = { ...take, endedAt: new Date().toISOString(), durationMs: ms(),
-    finalText: typing ? $('typed').value.trim() : finals.map(f => f.text).join(' '),
-    segments: typing ? [] : finals, retryCount: take.attempts.length, selfCheck: cfg.support ? checkAns : null,
+    mood, pin: myPin,
+    finalText: answers.filter(a => a.text).map(a => a.text).join(' / '),
+    answers, others: (answers.find(a => a.id === 'who') || { who: [] }).who,
+    segments: answers.flatMap(a => (a.segments || []).map(x => ({ ...x, q: a.id }))), retryCount: take.attempts.length, selfCheck: cfg.support ? checkAns : null,
+    inputMode: (() => { const m = new Set(answers.map(a => a.input).filter(Boolean)); return m.size > 1 || m.has('혼합') ? '혼합' : [...m][0] || ''; })(),
     audioType: blob ? blob.type : '' };
   delete meta.t0;
   let b64 = null;
@@ -346,7 +586,7 @@ async function finish() {
     .catch(() => { $('thanksMsg').textContent = '저장이 잘 안 됐어요. 선생님께 알려 주세요.'; })
     .finally(() => setTimeout(reset, 4000));
 }
-function reset() { me = null; mode = null; take = null; mediaRec = null; show('s-no'); }
+function reset() { myPin = ''; me = null; mode = null; take = null; mediaRec = null; $('sumOk').disabled = false; show('s-no'); }
 }
 </script>
 </body>
