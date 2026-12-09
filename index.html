@@ -339,6 +339,7 @@ const RULES = {
 const ORDER = { '경험 이야기': ['who', 'whenwhere', 'thanks'], '속상한 일': ['who', 'whenwhere', 'said', 'before'], '잘못 인정': ['who', 'whenwhere', 'said', 'sorry', 'before'] };
 const MAX_FOLLOW = 3;
 /* 표정을 '기뻐요'나 '그냥 그래요'로 골라도 속상한 내용이면 속상한 일로 이어서 물어요 */
+const CONFESS_RE = /(자수|(내가|제가|나도|저도|나는|저는) ?(먼저 )?잘못|사과(를|도)? ?(할게|할 것|할거|하겠|하려|해야|하기로)|사과는?[^.]{0,20}(할 것|할게|할거|하겠|하려고))/;
 const STRONG_COMPLAIN_RE = /(속상|불편|화가|화나|짜증|싫었|억울|기분 ?나빴|기분이 ?나빠|기분이 ?나쁘|기분 ?나쁘|슬펐|무서|괴롭|힘들었|부끄러|창피)/;
 const COMPLAIN_RE = /(속상|불편|화가|화나|짜증|싫었|싫어|억울|기분 ?나빴|기분이 ?나빠|슬펐|무서|괴롭|힘들었|하지 ?마|밀었|밀쳤|때렸|때려|발로|꼬집|잡아당|가져가|가지고 가|가져갔|뺏|던졌|망가|숨겼|놀렸|놀려|욕|바보|멍청|비웃|꼴등|꼴찌|소문|거짓말|치고|길막|새치기|시끄|떠들|방해|끼어들|뭐라 ?뭐라|뭐라고 해|장난쳐)/;
 function namesOf(r) { const out = new Set(); if (r.name) { out.add(r.name); if (r.name.length === 3) out.add(r.name.slice(1)); } return [...out].filter(n => n.length >= 2); }
@@ -362,6 +363,7 @@ function detect(text) {
 function buildFollowUps(text, saidText) {
   const goodWords = /(고마|고맙|도와|양보|빌려 ?주|빌려 ?줘|빌려 ?줬|나눠|위로|칭찬|사과했|화해|챙겨|알려 ?줬|[어아여해] ?주었|[어아여해] ?줬|좋아졌|착해졌)/.test(String(text || ''));
   take.good = goodWords;
+  if (mode === '경험 이야기' && CONFESS_RE.test(String(text || ''))) { mode = '잘못 인정'; take.mode = '잘못 인정'; take.modeAuto = '경험 이야기에서 내용으로 바꿈(잘못 인정)'; }
   if (mode === '경험 이야기' && STRONG_COMPLAIN_RE.test(String(text || '')) || (mode === '경험 이야기' && !goodWords && COMPLAIN_RE.test(String(text || '')))) { mode = '속상한 일'; take.mode = '속상한 일'; take.modeAuto = '경험 이야기에서 내용으로 바꿈'; }
   const f = detect(text + ' ' + (saidText || '')); if (saidText) f.said = true; take.detected = { ...f, mentions: f.mentions.slice(), length: String(text || '').length };
   const list = [];
